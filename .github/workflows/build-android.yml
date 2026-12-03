@@ -78,7 +78,8 @@ jobs:
       - name: Build Android APK
         working-directory: aqeedah-app/android
         env:
-          RELEASE_KEYSTORE_PATH: app/release.keystore
+          # Gradle resolves this relative to android/app/, where the keystore is decoded
+          RELEASE_KEYSTORE_PATH: release.keystore
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
