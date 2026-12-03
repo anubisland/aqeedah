@@ -36,3 +36,5 @@ aqeedah-app/scripts/sources/__pycache__/
 # نصوص الكتب المنزّلة من الشاملة: تبقى على الجهاز للمراجعة، ولا تُرفع
 sources/
 .remember/
+
+set-signing-secrets.ps1

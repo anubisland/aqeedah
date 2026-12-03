@@ -57,7 +57,10 @@ jobs:
           KS=aqeedah-app/android/app/release.keystore
           printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KS"
           [ -s "$KS" ] || { echo "::error::decoded keystore is empty"; exit 1; }
-          keytool -list -keystore "$KS" -storepass "$RELEASE_KEYSTORE_PASSWORD" -alias "$RELEASE_KEY_ALIAS" > /dev/null
+          if ! OUT=$(keytool -list -keystore "$KS" -storepass "$RELEASE_KEYSTORE_PASSWORD" -alias "$RELEASE_KEY_ALIAS" 2>&1); then
+            echo "::error::keystore check failed (wrong password or alias?): $(echo "$OUT" | grep -m1 -i 'error\|exception')"
+            exit 1
+          fi
 
       - name: Fix build configuration
         run: |
