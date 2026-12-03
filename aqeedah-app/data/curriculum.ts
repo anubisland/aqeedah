@@ -39,7 +39,7 @@ export const LEVELS: Level[] = [
 
 export const UNITS: Unit[] = [
   // التأسيسي
-  { id: 'f1-usool', levelId: 'foundation', order: 1, title: 'ثلاثة الأصول', description: 'المسائل الأربع، ومعرفة الرب والدين والنبي ﷺ', lessonIds: ['f1-01', 'f1-02', 'f1-03', 'f1-04', 'f1-05'] },
+  { id: 'f1-usool', levelId: 'foundation', order: 1, title: 'ثلاثة الأصول', description: 'المسائل الأربع، ومعرفة الرب والدين والنبي ﷺ', lessonIds: ['f1-01', 'f1-02', 'f1-03', 'f1-04', 'f1-05', 'f1-06', 'f1-07'] },
   { id: 'f2-qawaid', levelId: 'foundation', order: 2, title: 'القواعد الأربع', description: 'التفريق بين توحيد الربوبية والألوهية', lessonIds: ['f2-01', 'f2-02'] },
   { id: 'f3-tawheed-types', levelId: 'foundation', order: 3, title: 'معنى التوحيد وأقسامه', description: 'الربوبية والألوهية والأسماء والصفات', lessonIds: ['f3-01', 'f3-02', 'f3-03', 'f3-04'] },
   { id: 'f4-nawaqid', levelId: 'foundation', order: 4, title: 'نواقض الإسلام', description: 'ما يُخرج من الملة إجمالاً', lessonIds: ['f4-01'] },
