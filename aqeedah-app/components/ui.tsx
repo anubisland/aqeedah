@@ -1,0 +1,76 @@
+// عناصر واجهة مشتركة صغيرة: رأس الشاشة، شريط التقدّم، البطاقة
+import React from 'react';
+import { View, Text, TouchableOpacity, StyleSheet, ViewStyle, Platform } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { useTheme } from '../context/ThemeContext';
+import { Fonts, Spacing, BorderRadius, Shadows, rtlRow, rtlText } from '../constants/theme';
+
+export function ScreenHeader({ title, subtitle, back, color }: { title: string; subtitle?: string; back?: boolean; color?: string }) {
+  const { colors } = useTheme();
+  const insets = useSafeAreaInsets();
+  return (
+    <View style={[styles.header, { backgroundColor: color ?? colors.primary, paddingTop: insets.top + Spacing.md }]}>
+      <View style={{ flexDirection: rtlRow, alignItems: 'center' }}>
+        {back && (
+          <TouchableOpacity accessibilityLabel="رجوع" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.backBtn}>
+            <Ionicons name="arrow-forward" size={24} color="#FFF" />
+          </TouchableOpacity>
+        )}
+        <View style={{ flex: 1 }}>
+          <Text style={styles.headerTitle}>{title}</Text>
+          {!!subtitle && <Text style={styles.headerSub}>{subtitle}</Text>}
+        </View>
+      </View>
+    </View>
+  );
+}
+
+export function ProgressBar({ value, color }: { value: number; color?: string }) {
+  const { colors } = useTheme();
+  const pct = Math.max(0, Math.min(1, value)) * 100;
+  return (
+    <View style={[styles.track, { backgroundColor: colors.border }]}>
+      <View style={[styles.fill, { width: `${pct}%`, backgroundColor: color ?? colors.primary, alignSelf: Platform.OS === 'web' ? 'flex-start' : 'auto' }]} />
+    </View>
+  );
+}
+
+export function Card({ children, onPress, style }: { children: React.ReactNode; onPress?: () => void; style?: ViewStyle }) {
+  const { colors } = useTheme();
+  const body = <View style={[styles.card, { backgroundColor: colors.surface, borderColor: colors.border }, style]}>{children}</View>;
+  return onPress ? <TouchableOpacity activeOpacity={0.8} onPress={onPress}>{body}</TouchableOpacity> : body;
+}
+
+export function PrimaryButton({ label, onPress, color, disabled }: { label: string; onPress: () => void; color?: string; disabled?: boolean }) {
+  const { colors } = useTheme();
+  return (
+    <TouchableOpacity
+      disabled={disabled}
+      onPress={onPress}
+      style={[styles.button, { backgroundColor: color ?? colors.primary, opacity: disabled ? 0.5 : 1 }]}
+    >
+      <Text style={styles.buttonText}>{label}</Text>
+    </TouchableOpacity>
+  );
+}
+
+export const textStyles = StyleSheet.create({
+  title: { fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.lg, textAlign: rtlText },
+  body: { fontFamily: Fonts.arabic.regular, fontSize: Fonts.sizes.md, lineHeight: 30, textAlign: rtlText },
+  small: { fontFamily: Fonts.arabic.regular, fontSize: Fonts.sizes.sm, textAlign: rtlText },
+  matn: { fontFamily: Fonts.arabic.amiri, fontSize: Fonts.sizes.xl, lineHeight: 44, textAlign: rtlText },
+});
+
+const styles = StyleSheet.create({
+  header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg },
+  backBtn: { padding: Spacing.xs, marginEnd: Spacing.sm },
+  headerTitle: { color: '#FFF', fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.xl, textAlign: rtlText },
+  headerSub: { color: '#E2E8F0', fontFamily: Fonts.arabic.regular, fontSize: Fonts.sizes.sm, marginTop: 2, textAlign: rtlText },
+  track: { height: 8, borderRadius: 4, overflow: 'hidden', width: '100%' },
+  fill: { height: '100%', borderRadius: 4 },
+  card: { borderRadius: BorderRadius.lg, borderWidth: 1, padding: Spacing.lg, marginBottom: Spacing.md, ...Shadows.sm },
+  button: { borderRadius: BorderRadius.md, paddingVertical: Spacing.md, alignItems: 'center', marginVertical: Spacing.sm },
+  buttonText: { color: '#FFF', fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.md },
+});

@@ -1,0 +1,40 @@
+{
+  "name": "دروس في العقيدة والتوحيد",
+  "short_name": "العقيدة",
+  "description": "تطبيق دروس في العقيدة والتوحيد على منهج أهل السنة والجماعة",
+  "start_url": "/aqeedah/",
+  "scope": "/aqeedah/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#1B4965",
+  "background_color": "#0B1E2B",
+  "categories": ["education", "books", "lifestyle"],
+  "icons": [
+    {
+      "src": "/aqeedah/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/aqeedah/icons/icon-maskable-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "/aqeedah/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/aqeedah/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

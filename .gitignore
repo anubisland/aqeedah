@@ -1,0 +1,38 @@
+node_modules/
+.expo/
+*.log
+.DS_Store
+nul
+.claude/
+.vscode/
+
+# Bundled React Native assets (generated before APK build)
+android/app/src/main/assets/
+aqeedah-app/android/app/src/main/assets/
+android/app/src/main/res/drawable-*/
+aqeedah-app/android/app/src/main/res/drawable-*/
+android/app/src/main/res/raw/
+aqeedah-app/android/app/src/main/res/raw/
+
+# Web build outputs
+dist/
+web-build/
+aqeedah-app/dist/
+aqeedah-app/web-build/
+
+/*.png
+/*.xml
+/aqeedah-app/*.png
+/aqeedah-app/*.xml
+aqeedah-app/data/tafsir/_temp/
+
+
+
+# Verification reproducible caches (re-downloadable; see scripts/verify)
+aqeedah-app/scripts/verify/cache/
+aqeedah-app/scripts/sources/cache/
+aqeedah-app/scripts/sources/__pycache__/
+
+# نصوص الكتب المنزّلة من الشاملة: تبقى على الجهاز للمراجعة، ولا تُرفع
+sources/
+.remember/

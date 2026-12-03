@@ -1,0 +1,66 @@
+{
+  "expo": {
+    "name": "دروس في العقيدة والتوحيد",
+    "slug": "aqeedah",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/images/icon.png",
+    "scheme": "aqeedah",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "splash": {
+      "backgroundColor": "#1B4965",
+      "resizeMode": "contain"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.anubisland.aqeedah"
+    },
+    "android": {
+      "versionCode": 1,
+      "supportsRtl": true,
+      "adaptiveIcon": {
+        "backgroundColor": "#1B4965"
+      },
+      "package": "com.anubisland.aqeedah",
+      "permissions": [
+        "INTERNET"
+      ]
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./public/favicon.png"
+    },
+    "experiments": {
+      "baseUrl": "/aqeedah"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-font",
+        {
+          "fonts": [
+            "./assets/fonts/AmiriQuran.ttf",
+            "./assets/fonts/Cairo-Bold.ttf",
+            "./assets/fonts/KFGQPC-Hafs.otf",
+            "./assets/fonts/NotoNaskhArabic.ttf",
+            "./assets/fonts/Ionicons.ttf"
+          ]
+        }
+      ],
+      [
+        "expo-localization",
+        {
+          "supportsRTL": true,
+          "forcesRTL": true
+        }
+      ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "aqeedah-app"
+      }
+    }
+  }
+}

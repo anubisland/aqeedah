@@ -1,0 +1,69 @@
+name: Deploy PWA to GitHub Pages
+
+on:
+  push:
+    branches: ['main']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: 'pages'
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+          cache-dependency-path: 'aqeedah-app/package-lock.json'
+
+      - name: Install dependencies
+        working-directory: aqeedah-app
+        run: npm install --legacy-peer-deps
+
+      - name: Export Static Web App (PWA)
+        working-directory: aqeedah-app
+        env:
+          NODE_OPTIONS: "--max-old-space-size=8192"
+        run: npx expo export -p web
+
+      - name: Prepare SPA routing & bypass Jekyll for GitHub Pages
+        run: |
+          sed -i 's/<html lang="en">/<html lang="ar" dir="rtl">/g' aqeedah-app/dist/index.html
+          sed -i 's/<style id="expo-reset">/<style id="expo-reset">\n      html, body, #root { direction: rtl !important; text-align: right !important; }\n/g' aqeedah-app/dist/index.html
+          sed -i 's/<title>.*<\/title>/<title>دروس في العقيدة والتوحيد<\/title>/g' aqeedah-app/dist/index.html
+          cp aqeedah-app/dist/index.html aqeedah-app/dist/404.html
+          touch aqeedah-app/dist/.nojekyll
+          cp -r aqeedah-app/public/. aqeedah-app/dist/
+          test -f aqeedah-app/dist/manifest.json && test -f aqeedah-app/dist/sw.js
+          grep -q 'dir="rtl"' aqeedah-app/dist/index.html || { echo '::error::RTL patch did not apply'; exit 1; }
+
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: 'aqeedah-app/dist'
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

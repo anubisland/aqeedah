@@ -1,0 +1,145 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: ['main']
+    paths-ignore: ['**/*.md', 'docs/**', 'LICENSE']
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: 'platform-tools'
+
+      - name: Install dependencies
+        working-directory: aqeedah-app
+        run: npm install --legacy-peer-deps
+
+      - name: Run Expo Prebuild
+        working-directory: aqeedah-app
+        run: npx expo prebuild --platform android --clean
+
+      - name: Decode and check release keystore
+        env:
+          KEYSTORE_BASE64: ${{ secrets.RELEASE_KEYSTORE_BASE64 }}
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          set -euo pipefail
+          for v in KEYSTORE_BASE64 RELEASE_KEYSTORE_PASSWORD RELEASE_KEY_ALIAS RELEASE_KEY_PASSWORD; do
+            [ -n "${!v:-}" ] || { echo "::error::secret $v is not set"; exit 1; }
+          done
+          KS=aqeedah-app/android/app/release.keystore
+          printf '%s' "$KEYSTORE_BASE64" | base64 -d > "$KS"
+          [ -s "$KS" ] || { echo "::error::decoded keystore is empty"; exit 1; }
+          keytool -list -keystore "$KS" -storepass "$RELEASE_KEYSTORE_PASSWORD" -alias "$RELEASE_KEY_ALIAS" > /dev/null
+
+      - name: Fix build configuration
+        run: |
+          echo "org.gradle.jvmargs=-Xmx4096m -XX:MaxMetaspaceSize=1024m" >> aqeedah-app/android/gradle.properties
+          sed -i "s|classpath('org.jetbrains.kotlin:kotlin-gradle-plugin')|classpath('org.jetbrains.kotlin:kotlin-gradle-plugin:1.9.25')|" aqeedah-app/android/build.gradle
+          mkdir -p aqeedah-app/android/app/src/main/res/drawable
+          cat > aqeedah-app/android/app/src/main/res/drawable/splashscreen_logo.xml << 'SPLASH'
+          <?xml version="1.0" encoding="utf-8"?>
+          <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+            <item android:drawable="@color/splashscreen_background" />
+          </layer-list>
+          SPLASH
+          python3 aqeedah-app/scripts/patch-android.py
+
+      - name: Build Android APK
+        working-directory: aqeedah-app/android
+        env:
+          RELEASE_KEYSTORE_PATH: app/release.keystore
+          RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
+          RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
+          RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleRelease
+
+      - name: Generate release tag
+        id: tag
+        working-directory: aqeedah-app
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v${VERSION}"
+          echo "tag=${TAG}" >> $GITHUB_OUTPUT
+          echo "version=${VERSION}" >> $GITHUB_OUTPUT
+
+      - name: Verify APK is release-signed
+        run: |
+          set -euo pipefail
+          APKSIGNER=$(ls "$ANDROID_HOME"/build-tools/*/apksigner | sort -V | tail -1)
+          CERTS=$("$APKSIGNER" verify --print-certs aqeedah-app/android/app/build/outputs/apk/release/app-release.apk)
+          echo "$CERTS" | grep "certificate DN"
+          if echo "$CERTS" | grep -q "CN=Android Debug"; then
+            echo "::error::APK is signed with the debug key"; exit 1
+          fi
+
+      - name: Check changelog entry
+        run: |
+          VERSION="${{ steps.tag.outputs.version }}"
+          grep -q "## \[$VERSION\]" CHANGELOG.md || { echo "::error::CHANGELOG.md has no section for $VERSION"; exit 1; }
+
+      - name: Check release does not exist yet
+        id: exists
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ steps.tag.outputs.tag }}" -R "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "::warning::${{ steps.tag.outputs.tag }} is already released; bump the version in package.json and app.json to publish a new APK"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Prepare APK Assets
+        if: steps.exists.outputs.skip != 'true'
+        run: |
+          APK_DIR="aqeedah-app/android/app/build/outputs/apk/release"
+          cp "$APK_DIR/app-release.apk" "$APK_DIR/Aqeedah-${{ steps.tag.outputs.tag }}.apk"
+
+      - name: Create Release
+        if: steps.exists.outputs.skip != 'true'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.tag.outputs.tag }}
+          name: "دروس في العقيدة والتوحيد - الإصدار ${{ steps.tag.outputs.version }}"
+          body: |
+            ## دروس في العقيدة والتوحيد - الإصدار ${{ steps.tag.outputs.version }}
+
+            ### أبرز التحديثات والمميزات:
+            - راجع CHANGELOG.md لتفاصيل هذا الإصدار.
+
+            **Package:** com.anubisland.aqeedah
+          files: |
+            aqeedah-app/android/app/build/outputs/apk/release/app-release.apk
+            aqeedah-app/android/app/build/outputs/apk/release/Aqeedah-${{ steps.tag.outputs.tag }}.apk
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

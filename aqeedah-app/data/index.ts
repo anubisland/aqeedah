@@ -1,0 +1,40 @@
+// نقطة الوصول الوحيدة إلى المحتوى
+import { BOOKS, LEVELS, UNITS } from './curriculum';
+import { Book, Evidence, Lesson, Level, LevelId, Unit } from './types';
+import evidenceData from './evidence.json';
+import f1_01 from './lessons/f1-01.json';
+import f1_02 from './lessons/f1-02.json';
+import f1_03 from './lessons/f1-03.json';
+
+// أضف كل درس جديد هنا بعد إنشاء ملفه
+const LESSONS = [f1_01, f1_02, f1_03] as unknown as Lesson[];
+
+const lessonMap = new Map(LESSONS.map((l) => [l.id, l]));
+const evidenceMap = new Map((evidenceData as Evidence[]).map((e) => [e.id, e]));
+const bookMap = new Map(BOOKS.map((b) => [b.id, b]));
+
+export const getLevels = (): Level[] => LEVELS;
+export const getLevel = (id: LevelId | string) => LEVELS.find((l) => l.id === id);
+export const getUnit = (id: string) => UNITS.find((u) => u.id === id);
+export const getUnitsOfLevel = (levelId: string): Unit[] =>
+  UNITS.filter((u) => u.levelId === levelId).sort((a, b) => a.order - b.order);
+export const getLesson = (id: string) => lessonMap.get(id);
+export const isLessonReady = (id: string) => lessonMap.has(id);
+export const getEvidence = (id: string) => evidenceMap.get(id);
+export const getBook = (id: string): Book | undefined => bookMap.get(id);
+export const getBooks = () => BOOKS;
+
+/** الدروس الجاهزة في وحدة، مرتبة. */
+export const getReadyLessonsOfUnit = (unitId: string): Lesson[] =>
+  (getUnit(unitId)?.lessonIds ?? []).map((id) => lessonMap.get(id)).filter((l): l is Lesson => !!l);
+
+/** كل الدروس الجاهزة بترتيب المنهج. */
+export const getAllReadyLessonsInOrder = (): Lesson[] =>
+  LEVELS.flatMap((lv) => getUnitsOfLevel(lv.id).flatMap((u) => getReadyLessonsOfUnit(u.id)));
+
+/** الدرس التالي في ترتيب المنهج بعد درس معيّن. */
+export function getNextLesson(lessonId: string): Lesson | undefined {
+  const all = getAllReadyLessonsInOrder();
+  const i = all.findIndex((l) => l.id === lessonId);
+  return i >= 0 ? all[i + 1] : undefined;
+}
