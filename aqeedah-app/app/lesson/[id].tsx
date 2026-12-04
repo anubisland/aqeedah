@@ -65,9 +65,6 @@ export default function LessonScreen() {
           </TouchableOpacity>
         </View>
 
-        {lesson.review.status === 'draft' && !presenting && (
-          <Text style={[textStyles.small, { color: colors.warning, marginBottom: Spacing.md }]}>⚠ مسودة لم تُراجَع علمياً بعد</Text>
-        )}
 
         {!presenting && (
           <Card style={tint ? { backgroundColor: tint, borderColor: accent + '33' } : undefined}>
@@ -82,6 +79,13 @@ export default function LessonScreen() {
           <LessonBlockView key={i} block={b} large={presenting} accent={accent} tint={tint} />
         ))}
 
+        {lesson.review.status === 'draft' && (
+          <Text style={[textStyles.small, { color: colors.textLight, marginBottom: Spacing.sm }]}>
+            {lesson.blocks.some((x) => x.type === 'matn')
+              ? 'نص المتن منقول بحروفه من مصدره المذكور. أما الشرح المختصر والتنبيهات والأسئلة فمن إعداد التطبيق تلخيصاً لكلام الشرّاح، وما فيها من خطأ فمردّه إلى الأصل.'
+              : 'هذا الدرس ملخّص بأسلوب التطبيق من مصدره المذكور، والآيات والأحاديث منقولة بنصها، وما فيه من خطأ فمردّه إلى الأصل.'}
+          </Text>
+        )}
         <Text style={[textStyles.small, { color: colors.textLight, marginBottom: Spacing.md }]}>
           المصادر: {lesson.sources.map((s) => `${getBook(s.bookId)?.title ?? s.bookId}${s.ref ? ` (${s.ref})` : ''}`).join('، ')}
         </Text>
