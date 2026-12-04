@@ -67,8 +67,45 @@ import i1_28 from './lessons/i1-28.json';
 import i1_29 from './lessons/i1-29.json';
 import i1_30 from './lessons/i1-30.json';
 
+import i1_31 from './lessons/i1-31.json';
+import i1_32 from './lessons/i1-32.json';
+import i1_33 from './lessons/i1-33.json';
+import i1_34 from './lessons/i1-34.json';
+import i1_35 from './lessons/i1-35.json';
+import i1_36 from './lessons/i1-36.json';
+import i1_37 from './lessons/i1-37.json';
+import i1_38 from './lessons/i1-38.json';
+import i1_39 from './lessons/i1-39.json';
+import i1_40 from './lessons/i1-40.json';
+import i1_41 from './lessons/i1-41.json';
+import i1_42 from './lessons/i1-42.json';
+import i1_43 from './lessons/i1-43.json';
+import i1_44 from './lessons/i1-44.json';
+import i1_45 from './lessons/i1-45.json';
+import i1_46 from './lessons/i1-46.json';
+import i1_47 from './lessons/i1-47.json';
+import i1_48 from './lessons/i1-48.json';
+import i1_49 from './lessons/i1-49.json';
+import i1_50 from './lessons/i1-50.json';
+import i1_51 from './lessons/i1-51.json';
+import i1_52 from './lessons/i1-52.json';
+import i1_53 from './lessons/i1-53.json';
+import i1_54 from './lessons/i1-54.json';
+import i1_55 from './lessons/i1-55.json';
+import i1_56 from './lessons/i1-56.json';
+import i1_57 from './lessons/i1-57.json';
+import i1_58 from './lessons/i1-58.json';
+import i1_59 from './lessons/i1-59.json';
+import i1_60 from './lessons/i1-60.json';
+import i1_61 from './lessons/i1-61.json';
+import i1_62 from './lessons/i1-62.json';
+import i1_63 from './lessons/i1-63.json';
+import i1_64 from './lessons/i1-64.json';
+import i1_65 from './lessons/i1-65.json';
+import i1_66 from './lessons/i1-66.json';
+
 // أضف كل درس جديد هنا بعد إنشاء ملفه
-const LESSONS = [f1_01, f1_02, f1_03, f1_04, f1_05, f1_06, f1_07, f2_01, f2_02, f3_01, f3_02, f3_03, f3_04, f4_01, f4_02, f5_01, f5_02, f5_03, f5_04, f5_05, f5_06, i1_00, i1_01, i1_02, i1_03, i1_04, i1_05, i1_06, i1_07, i1_08, i1_09, i1_10, i1_11, i1_12, i1_13, i1_14, i1_15, i1_16, i1_17, i1_18, i1_19, i1_20, i1_21, i1_22, i1_23, i1_24, i1_25, i1_26, i1_27, i1_28, i1_29, i1_30, i2_01, i2_02, i2_03, i2_04, i3_01, i4_01, i5_01, i5_02, i6_01] as unknown as Lesson[];
+const LESSONS = [f1_01, f1_02, f1_03, f1_04, f1_05, f1_06, f1_07, f2_01, f2_02, f3_01, f3_02, f3_03, f3_04, f4_01, f4_02, f5_01, f5_02, f5_03, f5_04, f5_05, f5_06, i1_00, i1_01, i1_02, i1_03, i1_04, i1_05, i1_06, i1_07, i1_08, i1_09, i1_10, i1_11, i1_12, i1_13, i1_14, i1_15, i1_16, i1_17, i1_18, i1_19, i1_20, i1_21, i1_22, i1_23, i1_24, i1_25, i1_26, i1_27, i1_28, i1_29, i1_30, i1_31, i1_32, i1_33, i1_34, i1_35, i1_36, i1_37, i1_38, i1_39, i1_40, i1_41, i1_42, i1_43, i1_44, i1_45, i1_46, i1_47, i1_48, i1_49, i1_50, i1_51, i1_52, i1_53, i1_54, i1_55, i1_56, i1_57, i1_58, i1_59, i1_60, i1_61, i1_62, i1_63, i1_64, i1_65, i1_66, i2_01, i2_02, i2_03, i2_04, i3_01, i4_01, i5_01, i5_02, i6_01] as unknown as Lesson[];
 
 const lessonMap = new Map(LESSONS.map((l) => [l.id, l]));
 const evidenceMap = new Map((evidenceData as Evidence[]).map((e) => [e.id, e]));
