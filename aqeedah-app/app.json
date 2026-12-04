@@ -20,7 +20,8 @@
       "versionCode": 3,
       "supportsRtl": true,
       "adaptiveIcon": {
-        "backgroundColor": "#1B4965"
+        "foregroundImage": "./assets/images/adaptive-icon.png",
+        "backgroundColor": "#005E30"
       },
       "package": "com.anubisland.aqeedah",
       "permissions": [

@@ -1,13 +1,13 @@
 // عناصر واجهة مشتركة صغيرة: رأس الشاشة، شريط التقدّم، البطاقة
 import React from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ViewStyle, Platform } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, ViewStyle, Platform, Image, ImageSourcePropType } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../context/ThemeContext';
 import { Fonts, Spacing, BorderRadius, Shadows, rtlRow, rtlText } from '../constants/theme';
 
-export function ScreenHeader({ title, subtitle, back, color }: { title: string; subtitle?: string; back?: boolean; color?: string }) {
+export function ScreenHeader({ title, subtitle, back, color, icon }: { title: string; subtitle?: string; back?: boolean; color?: string; icon?: ImageSourcePropType }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -18,6 +18,8 @@ export function ScreenHeader({ title, subtitle, back, color }: { title: string; 
             <Ionicons name="arrow-forward" size={24} color="#FFF" />
           </TouchableOpacity>
         )}
+        {/* In RTL the first item in the row sits on the right, beside the title */}
+        {icon && <Image source={icon} style={styles.headerIcon} resizeMode="contain" accessibilityIgnoresInvertColors />}
         <View style={{ flex: 1 }}>
           <Text style={styles.headerTitle}>{title}</Text>
           {!!subtitle && <Text style={styles.headerSub}>{subtitle}</Text>}
@@ -66,6 +68,7 @@ export const textStyles = StyleSheet.create({
 const styles = StyleSheet.create({
   header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg },
   backBtn: { padding: Spacing.xs, marginEnd: Spacing.sm },
+  headerIcon: { width: 52, height: 52, marginEnd: Spacing.md },
   headerTitle: { color: '#FFF', fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.xl, textAlign: rtlText },
   headerSub: { color: '#E2E8F0', fontFamily: Fonts.arabic.regular, fontSize: Fonts.sizes.sm, marginTop: 2, textAlign: rtlText },
   track: { height: 8, borderRadius: 4, overflow: 'hidden', width: '100%' },

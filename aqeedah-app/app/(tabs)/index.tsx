@@ -10,6 +10,8 @@ import { levelCompletion, nextLessonToStudy } from '../../services/levelProgress
 import { ScreenHeader, Card, ProgressBar, PrimaryButton, textStyles } from '../../components/ui';
 import { Spacing, rtlRow } from '../../constants/theme';
 
+const HEADER_ICON = require('../../assets/images/header-icon-256.png');
+
 export default function HomeScreen() {
   const { colors } = useTheme();
   const { isPassed, mistakes, storageError } = useProgress();
@@ -17,7 +19,7 @@ export default function HomeScreen() {
 
   return (
     <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScreenHeader title="دروس في العقيدة والتوحيد" subtitle="على منهج أهل السنة والجماعة" />
+      <ScreenHeader title="دروس في العقيدة والتوحيد" subtitle="على منهج أهل السنة والجماعة" icon={HEADER_ICON} />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
         {!!storageError && (
           <Card style={{ backgroundColor: colors.warningLight, borderColor: colors.warning }}>
