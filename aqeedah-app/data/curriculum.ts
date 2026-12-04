@@ -7,6 +7,7 @@ export const BOOKS: Book[] = [
   { id: 'usool-fawzan', title: 'شرح ثلاثة الأصول', author: 'صالح الفوزان', level: 'foundation', shamelaId: 8600 },
   { id: 'qawaid-arba', title: 'القواعد الأربع', author: 'محمد بن عبد الوهاب', level: 'foundation', shamelaId: 239 },
   { id: 'qawaid-fawzan', title: 'شرح القواعد الأربع', author: 'صالح الفوزان', level: 'foundation', shamelaId: 11252 },
+  { id: 'nawaqid', title: 'نواقض الإسلام', author: 'محمد بن عبد الوهاب (بعرض الشيخ ابن باز)', level: 'foundation', shamelaId: 30869 },
   { id: 'aalam-sunna', title: 'أعلام السنة المنشورة', author: 'حافظ الحكمي', level: 'foundation', shamelaId: 30821 },
   { id: 'kitab-tawheed', title: 'كتاب التوحيد', author: 'محمد بن عبد الوهاب', level: 'intermediate', shamelaId: 11334 },
   { id: 'fath-majeed', title: 'فتح المجيد شرح كتاب التوحيد', author: 'عبد الرحمن بن حسن آل الشيخ', level: 'intermediate', shamelaId: 2386 },
@@ -43,7 +44,7 @@ export const UNITS: Unit[] = [
   { id: 'f1-usool', levelId: 'foundation', order: 1, title: 'ثلاثة الأصول', description: 'المسائل الأربع، ومعرفة الرب والدين والنبي ﷺ', lessonIds: ['f1-01', 'f1-02', 'f1-03', 'f1-04', 'f1-05', 'f1-06', 'f1-07'] },
   { id: 'f2-qawaid', levelId: 'foundation', order: 2, title: 'القواعد الأربع', description: 'التفريق بين توحيد الربوبية والألوهية', lessonIds: ['f2-01', 'f2-02'] },
   { id: 'f3-tawheed-types', levelId: 'foundation', order: 3, title: 'معنى التوحيد وأقسامه', description: 'الربوبية والألوهية والأسماء والصفات', lessonIds: ['f3-01', 'f3-02', 'f3-03', 'f3-04'] },
-  { id: 'f4-nawaqid', levelId: 'foundation', order: 4, title: 'نواقض الإسلام', description: 'ما يُخرج من الملة إجمالاً', lessonIds: ['f4-01'] },
+  { id: 'f4-nawaqid', levelId: 'foundation', order: 4, title: 'نواقض الإسلام', description: 'ما يُخرج من الملة إجمالاً', lessonIds: ['f4-01', 'f4-02'] },
   { id: 'f5-arkan', levelId: 'foundation', order: 5, title: 'أركان الإيمان الستة', description: 'عرض موجز لكل ركن من أعلام السنة المنشورة', lessonIds: ['f5-01', 'f5-02', 'f5-03', 'f5-04', 'f5-05', 'f5-06'] },
   // المتوسط
   { id: 'i1-tawheed-book', levelId: 'intermediate', order: 1, title: 'أبواب كتاب التوحيد', description: 'دراسة الأبواب مع فتح المجيد والقول المفيد', lessonIds: [] },
