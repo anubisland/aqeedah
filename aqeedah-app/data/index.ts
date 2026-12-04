@@ -47,8 +47,28 @@ import i1_09 from './lessons/i1-09.json';
 import i1_10 from './lessons/i1-10.json';
 import i1_11 from './lessons/i1-11.json';
 
+import i1_12 from './lessons/i1-12.json';
+import i1_13 from './lessons/i1-13.json';
+import i1_14 from './lessons/i1-14.json';
+import i1_15 from './lessons/i1-15.json';
+import i1_16 from './lessons/i1-16.json';
+import i1_17 from './lessons/i1-17.json';
+import i1_18 from './lessons/i1-18.json';
+import i1_19 from './lessons/i1-19.json';
+import i1_20 from './lessons/i1-20.json';
+import i1_21 from './lessons/i1-21.json';
+import i1_22 from './lessons/i1-22.json';
+import i1_23 from './lessons/i1-23.json';
+import i1_24 from './lessons/i1-24.json';
+import i1_25 from './lessons/i1-25.json';
+import i1_26 from './lessons/i1-26.json';
+import i1_27 from './lessons/i1-27.json';
+import i1_28 from './lessons/i1-28.json';
+import i1_29 from './lessons/i1-29.json';
+import i1_30 from './lessons/i1-30.json';
+
 // أضف كل درس جديد هنا بعد إنشاء ملفه
-const LESSONS = [f1_01, f1_02, f1_03, f1_04, f1_05, f1_06, f1_07, f2_01, f2_02, f3_01, f3_02, f3_03, f3_04, f4_01, f4_02, f5_01, f5_02, f5_03, f5_04, f5_05, f5_06, i1_00, i1_01, i1_02, i1_03, i1_04, i1_05, i1_06, i1_07, i1_08, i1_09, i1_10, i1_11, i2_01, i2_02, i2_03, i2_04, i3_01, i4_01, i5_01, i5_02, i6_01] as unknown as Lesson[];
+const LESSONS = [f1_01, f1_02, f1_03, f1_04, f1_05, f1_06, f1_07, f2_01, f2_02, f3_01, f3_02, f3_03, f3_04, f4_01, f4_02, f5_01, f5_02, f5_03, f5_04, f5_05, f5_06, i1_00, i1_01, i1_02, i1_03, i1_04, i1_05, i1_06, i1_07, i1_08, i1_09, i1_10, i1_11, i1_12, i1_13, i1_14, i1_15, i1_16, i1_17, i1_18, i1_19, i1_20, i1_21, i1_22, i1_23, i1_24, i1_25, i1_26, i1_27, i1_28, i1_29, i1_30, i2_01, i2_02, i2_03, i2_04, i3_01, i4_01, i5_01, i5_02, i6_01] as unknown as Lesson[];
 
 const lessonMap = new Map(LESSONS.map((l) => [l.id, l]));
 const evidenceMap = new Map((evidenceData as Evidence[]).map((e) => [e.id, e]));
