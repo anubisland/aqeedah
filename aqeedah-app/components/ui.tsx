@@ -12,7 +12,8 @@ const GOLD = '#D4AF37';
 // أيقونة التطبيق تظهر في ترويسة كل الشاشات بجانب العنوان
 const APP_ICON = require('../assets/images/header-icon-256.png');
 
-export function ScreenHeader({ title, subtitle, back, color, icon = APP_ICON }: { title: string; subtitle?: string; back?: boolean; color?: string; icon?: ImageSourcePropType }) {
+/** hero: ترويسة الشاشة الرئيسية، اسم التطبيق فيها بأكبر خط وبلون ذهبي مضيء. */
+export function ScreenHeader({ title, subtitle, back, color, icon = APP_ICON, hero }: { title: string; subtitle?: string; back?: boolean; color?: string; icon?: ImageSourcePropType; hero?: boolean }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   return (
@@ -25,10 +26,10 @@ export function ScreenHeader({ title, subtitle, back, color, icon = APP_ICON }: 
           </TouchableOpacity>
         )}
         {/* In RTL the first item in the row sits on the right, beside the title */}
-        {icon && <Image source={icon} style={styles.headerIcon} resizeMode="contain" accessibilityIgnoresInvertColors />}
+        {icon && <Image source={icon} style={hero ? styles.heroIcon : styles.headerIcon} resizeMode="contain" accessibilityIgnoresInvertColors />}
         {icon && <View style={styles.headerIconGap} />}
         <View style={{ flex: 1 }}>
-          <Text style={styles.headerTitle}>{title}</Text>
+          <Text style={hero ? styles.heroTitle : styles.headerTitle}>{title}</Text>
           {!!subtitle && <Text style={styles.headerSub}>{subtitle}</Text>}
         </View>
       </View>
@@ -87,8 +88,20 @@ const styles = StyleSheet.create({
   header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg, overflow: 'hidden', borderBottomWidth: 3, borderBottomColor: GOLD, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
   backBtn: { padding: Spacing.xs, marginEnd: Spacing.sm },
   headerIcon: { width: 52, height: 52 },
+  heroIcon: { width: 72, height: 72 },
   headerIconGap: { width: Spacing.lg },
-  headerTitle: { color: '#FFF', fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.xl, textAlign: rtlText },
+  headerTitle: { color: '#FFF', fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.xxl, lineHeight: 40, textAlign: rtlText },
+  // ذهبي فاتح مع توهج ذهبي حوله، أكبر خط في التطبيق
+  heroTitle: {
+    color: '#FFE08A',
+    fontFamily: Fonts.arabic.bold,
+    fontSize: Fonts.sizes.header,
+    lineHeight: 52,
+    textAlign: rtlText,
+    textShadowColor: 'rgba(255, 215, 90, 0.75)',
+    textShadowOffset: { width: 0, height: 0 },
+    textShadowRadius: 14,
+  },
   headerSub: { color: '#E2E8F0', fontFamily: Fonts.arabic.regular, fontSize: Fonts.sizes.sm, marginTop: 2, textAlign: rtlText },
   track: { height: 8, borderRadius: 4, overflow: 'hidden', width: '100%' },
   fill: { height: '100%', borderRadius: 4 },

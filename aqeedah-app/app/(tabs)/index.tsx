@@ -17,7 +17,7 @@ export default function HomeScreen() {
 
   return (
     <Screen>
-      <ScreenHeader title="دروس في العقيدة والتوحيد" subtitle="على منهج أهل السنة والجماعة" />
+      <ScreenHeader hero title="دروس في العقيدة والتوحيد" subtitle="على منهج أهل السنة والجماعة" />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
         {!!storageError && (
           <Card style={{ backgroundColor: colors.warningLight, borderColor: colors.warning }}>
