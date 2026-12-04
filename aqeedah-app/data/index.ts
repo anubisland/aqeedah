@@ -13,9 +13,15 @@ import f2_01 from './lessons/f2-01.json';
 import f2_02 from './lessons/f2-02.json';
 import f4_01 from './lessons/f4-01.json';
 import f4_02 from './lessons/f4-02.json';
+import f5_01 from './lessons/f5-01.json';
+import f5_02 from './lessons/f5-02.json';
+import f5_03 from './lessons/f5-03.json';
+import f5_04 from './lessons/f5-04.json';
+import f5_05 from './lessons/f5-05.json';
+import f5_06 from './lessons/f5-06.json';
 
 // أضف كل درس جديد هنا بعد إنشاء ملفه
-const LESSONS = [f1_01, f1_02, f1_03, f1_04, f1_05, f1_06, f1_07, f2_01, f2_02, f4_01, f4_02] as unknown as Lesson[];
+const LESSONS = [f1_01, f1_02, f1_03, f1_04, f1_05, f1_06, f1_07, f2_01, f2_02, f4_01, f4_02, f5_01, f5_02, f5_03, f5_04, f5_05, f5_06] as unknown as Lesson[];
 
 const lessonMap = new Map(LESSONS.map((l) => [l.id, l]));
 const evidenceMap = new Map((evidenceData as Evidence[]).map((e) => [e.id, e]));
