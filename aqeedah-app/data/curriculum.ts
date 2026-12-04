@@ -54,7 +54,7 @@ export const UNITS: Unit[] = [
   { id: 'i3-qadar', levelId: 'intermediate', order: 3, title: 'مراتب القدر الأربع', description: 'العلم والكتابة والمشيئة والخلق', lessonIds: ['i3-01'] },
   { id: 'i4-iman', levelId: 'intermediate', order: 4, title: 'حقيقة الإيمان', description: 'قول وعمل يزيد وينقص', lessonIds: ['i4-01'] },
   { id: 'i5-sahaba', levelId: 'intermediate', order: 5, title: 'حقوق النبي ﷺ والصحابة', description: 'محبته وطاعته، وفضل الصحابة', lessonIds: ['i5-01', 'i5-02'] },
-  { id: 'i6-bidah', levelId: 'intermediate', order: 6, title: 'البدعة وضوابطها', description: 'الاتباع وحدّ البدعة', lessonIds: ['i6-01'] },
+  { id: 'i6-bidah', levelId: 'intermediate', order: 6, title: 'البدعة وضوابطها', description: 'الاتباع وحدّ البدعة', lessonIds: ['i6-01', 'i6-02'] },
   // المتقدم
   { id: 'a1-sifat-uluww', levelId: 'advanced', order: 1, title: 'مسائل الصفات والعلو', description: 'من شرح الطحاوية ومعارج القبول', lessonIds: ['a1-01', 'a1-02', 'a1-03'] },
   { id: 'a2-qada-qadar', levelId: 'advanced', order: 2, title: 'مسائل القضاء والقدر', description: 'تفصيل وردود', lessonIds: ['a2-01', 'a2-02'] },
