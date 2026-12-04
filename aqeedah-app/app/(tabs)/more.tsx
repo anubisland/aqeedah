@@ -8,7 +8,7 @@ import { FONT_SCALES, setFontScale, useFontScale } from '../../services/fontScal
 import { Screen, ScreenHeader, Card, PrimaryButton, textStyles } from '../../components/ui';
 import { BorderRadius, Spacing, rtlRow } from '../../constants/theme';
 
-const APP_VERSION = '1.3.2';
+const APP_VERSION = '1.4.0';
 
 export default function MoreScreen() {
   const { colors, isDark, toggleTheme } = useTheme();
