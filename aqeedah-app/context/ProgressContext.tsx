@@ -15,6 +15,7 @@ export interface LessonResult {
 interface ProgressState {
   results: Record<string, LessonResult>;
   mistakes: string[]; // معرّفات أسئلة أُخطئ فيها، تُعرض في المراجعة
+  readLessons: string[]; // الدروس التي أتمّ قراءتها
   lastLessonId?: string;
 }
 
@@ -24,11 +25,13 @@ interface ProgressContextType extends ProgressState {
   recordQuiz: (lessonId: string, score: number, wrongIds: string[], rightIds: string[]) => void;
   setLastLesson: (lessonId: string) => void;
   answerReview: (questionId: string, correct: boolean) => void;
+  isRead: (lessonId: string) => boolean;
+  setRead: (lessonId: string, read: boolean) => void;
   isPassed: (lessonId: string) => boolean;
   resetProgress: () => void;
 }
 
-const EMPTY: ProgressState = { results: {}, mistakes: [] };
+const EMPTY: ProgressState = { results: {}, mistakes: [], readLessons: [] };
 const ProgressContext = createContext<ProgressContextType | null>(null);
 
 /** يقبل البيانات المحفوظة فقط إذا كان شكلها صحيحاً؛ وإلا يرمي خطأ. */
@@ -39,7 +42,8 @@ function parseSaved(raw: string): ProgressState {
     data.results && typeof data.results === 'object' && !Array.isArray(data.results) &&
     Array.isArray(data.mistakes) && data.mistakes.every((m: unknown) => typeof m === 'string');
   if (!ok) throw new Error('saved progress has an unexpected shape');
-  return { results: data.results, mistakes: data.mistakes, lastLessonId: data.lastLessonId };
+  const readLessons = Array.isArray(data.readLessons) ? data.readLessons.filter((x: unknown) => typeof x === 'string') : [];
+  return { results: data.results, mistakes: data.mistakes, readLessons, lastLessonId: data.lastLessonId };
 }
 
 export function ProgressProvider({ children }: { children: React.ReactNode }) {
@@ -115,11 +119,21 @@ export function ProgressProvider({ children }: { children: React.ReactNode }) {
     [update],
   );
 
+  const setRead = useCallback(
+    (lessonId: string, read: boolean) =>
+      update((s) => {
+        const rest = s.readLessons.filter((id) => id !== lessonId);
+        return { ...s, readLessons: read ? [...rest, lessonId] : rest };
+      }),
+    [update],
+  );
+  const isRead = useCallback((lessonId: string) => state.readLessons.includes(lessonId), [state.readLessons]);
+
   const isPassed = useCallback((lessonId: string) => !!state.results[lessonId]?.passedAt, [state.results]);
   const resetProgress = useCallback(() => update(() => EMPTY), [update]);
 
   return (
-    <ProgressContext.Provider value={{ ...state, loaded, storageError, recordQuiz, setLastLesson, answerReview, isPassed, resetProgress }}>
+    <ProgressContext.Provider value={{ ...state, loaded, storageError, recordQuiz, setLastLesson, answerReview, isRead, setRead, isPassed, resetProgress }}>
       {children}
     </ProgressContext.Provider>
   );

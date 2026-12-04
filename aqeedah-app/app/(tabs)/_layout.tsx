@@ -7,9 +7,9 @@ import { Fonts, rtlRow } from '../../constants/theme';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 
 const TAB_CONFIG: { [key: string]: { title: string; icon: keyof typeof Ionicons.glyphMap; activeColor: string } } = {
-  index: { title: 'الرئيسية', icon: 'home', activeColor: '#1B4965' },
-  levels: { title: 'المستويات', icon: 'layers', activeColor: '#2E7D5B' },
-  review: { title: 'المراجعة', icon: 'albums', activeColor: '#B7791F' },
+  index: { title: 'الرئيسية', icon: 'home', activeColor: '#0E5E3A' },
+  levels: { title: 'الدروس', icon: 'library', activeColor: '#0E5E3A' },
+  practice: { title: 'اختبر نفسك', icon: 'help-circle', activeColor: '#B7791F' },
   more: { title: 'الإعدادات', icon: 'settings', activeColor: '#16A085' },
 };
 
@@ -107,8 +107,8 @@ export default function TabLayout() {
   return (
     <Tabs tabBar={(props) => <CustomTabBar {...props} />} screenOptions={{ headerShown: false }}>
       <Tabs.Screen name="index" options={{ title: 'الرئيسية' }} />
-      <Tabs.Screen name="levels" options={{ title: 'المستويات' }} />
-      <Tabs.Screen name="review" options={{ title: 'المراجعة' }} />
+      <Tabs.Screen name="levels" options={{ title: 'الدروس' }} />
+      <Tabs.Screen name="practice" options={{ title: 'اختبر نفسك' }} />
       <Tabs.Screen name="more" options={{ title: 'الإعدادات' }} />
     </Tabs>
   );

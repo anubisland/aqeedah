@@ -6,19 +6,19 @@ import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { useProgress } from '../../context/ProgressContext';
 import { getLevels, getUnit } from '../../data';
-import { levelCompletion, nextLessonToStudy } from '../../services/levelProgress';
-import { ScreenHeader, Card, ProgressBar, PrimaryButton, textStyles } from '../../components/ui';
+import { levelCompletion, nextLessonToRead } from '../../services/levelProgress';
+import { Screen, ScreenHeader, Card, ProgressBar, PrimaryButton, textStyles } from '../../components/ui';
 import { Spacing, rtlRow } from '../../constants/theme';
 
 const HEADER_ICON = require('../../assets/images/header-icon-256.png');
 
 export default function HomeScreen() {
   const { colors } = useTheme();
-  const { isPassed, mistakes, storageError } = useProgress();
-  const next = nextLessonToStudy(isPassed);
+  const { isRead, mistakes, storageError } = useProgress();
+  const next = nextLessonToRead(isRead);
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Screen>
       <ScreenHeader title="دروس في العقيدة والتوحيد" subtitle="على منهج أهل السنة والجماعة" icon={HEADER_ICON} />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
         {!!storageError && (
@@ -27,7 +27,7 @@ export default function HomeScreen() {
           </Card>
         )}
         <Card>
-          <Text style={[textStyles.small, { color: colors.textLight }]}>{next ? 'تابع التعلّم' : 'أتممت الدروس المتاحة'}</Text>
+          <Text style={[textStyles.small, { color: colors.textLight }]}>{next ? 'تابع القراءة' : 'قرأت الدروس المتاحة كلها'}</Text>
           {next && (
             <>
               <Text style={[textStyles.title, { color: colors.text, marginVertical: Spacing.sm }]}>{next.title}</Text>
@@ -38,7 +38,7 @@ export default function HomeScreen() {
         </Card>
 
         {getLevels().map((lv) => {
-          const c = levelCompletion(lv.id, isPassed);
+          const c = levelCompletion(lv.id, isRead);
           return (
             <Card key={lv.id} onPress={() => router.push(`/level/${lv.id}`)}>
               <View style={{ flexDirection: rtlRow, alignItems: 'center', marginBottom: Spacing.sm }}>
@@ -51,15 +51,15 @@ export default function HomeScreen() {
           );
         })}
 
-        <Card onPress={() => router.push('/review')}>
+        <Card onPress={() => router.push('/practice')}>
           <View style={{ flexDirection: rtlRow, alignItems: 'center' }}>
-            <Ionicons name="refresh-circle" size={24} color="#B7791F" />
-            <Text style={[textStyles.title, styles.flexText, { color: colors.text }]}>مراجعة الأخطاء</Text>
-            <Text style={[textStyles.small, { color: colors.textLight }]}>{mistakes.length} سؤال</Text>
+            <Ionicons name="help-circle" size={24} color="#B7791F" />
+            <Text style={[textStyles.title, styles.flexText, { color: colors.text }]}>اختبر نفسك</Text>
+            <Text style={[textStyles.small, { color: colors.textLight }]}>{mistakes.length ? `${mistakes.length} للمراجعة` : 'اختياري'}</Text>
           </View>
         </Card>
       </ScrollView>
-    </View>
+    </Screen>
   );
 }
 

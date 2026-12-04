@@ -8,9 +8,13 @@
   "orientation": "portrait",
   "dir": "rtl",
   "lang": "ar",
-  "theme_color": "#1B4965",
-  "background_color": "#0B1E2B",
-  "categories": ["education", "books", "lifestyle"],
+  "theme_color": "#0E5E3A",
+  "background_color": "#08432A",
+  "categories": [
+    "education",
+    "books",
+    "lifestyle"
+  ],
   "icons": [
     {
       "src": "/aqeedah/icons/icon-192.png",

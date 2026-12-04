@@ -23,12 +23,12 @@ export const BOOKS: Book[] = [
 
 export const LEVELS: Level[] = [
   {
-    id: 'foundation', order: 1, title: 'المستوى التأسيسي', icon: 'leaf', color: '#2E7D5B',
+    id: 'foundation', order: 1, title: 'المستوى التأسيسي', icon: 'leaf', color: '#0E5E3A',
     goal: 'ضبط أصول الإيمان ومفاهيم التوحيد الأساسية بأسلوب ميسّر',
     unitIds: ['f1-usool', 'f2-qawaid', 'f3-tawheed-types', 'f4-nawaqid', 'f5-arkan'],
   },
   {
-    id: 'intermediate', order: 2, title: 'المستوى المتوسط', icon: 'book', color: '#1B4965',
+    id: 'intermediate', order: 2, title: 'المستوى المتوسط', icon: 'book', color: '#1F6F8B',
     goal: 'التوسع في الأدلة، وفهم الأسماء والصفات والقدر وحقيقة الإيمان',
     unitIds: ['i1-tawheed-book', 'i2-asma-sifat', 'i3-qadar', 'i4-iman', 'i5-sahaba', 'i6-bidah'],
   },

@@ -6,12 +6,16 @@ import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme } from '../context/ThemeContext';
 import { Fonts, Spacing, BorderRadius, Shadows, rtlRow, rtlText } from '../constants/theme';
+import IslamicPattern from './IslamicPattern';
+
+const GOLD = '#D4AF37';
 
 export function ScreenHeader({ title, subtitle, back, color, icon }: { title: string; subtitle?: string; back?: boolean; color?: string; icon?: ImageSourcePropType }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   return (
     <View style={[styles.header, { backgroundColor: color ?? colors.primary, paddingTop: insets.top + Spacing.md }]}>
+      <IslamicPattern id="header-pattern" color={GOLD} opacity={0.32} tile={64} />
       <View style={{ flexDirection: rtlRow, alignItems: 'center' }}>
         {back && (
           <TouchableOpacity accessibilityLabel="رجوع" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.backBtn}>
@@ -25,6 +29,17 @@ export function ScreenHeader({ title, subtitle, back, color, icon }: { title: st
           {!!subtitle && <Text style={styles.headerSub}>{subtitle}</Text>}
         </View>
       </View>
+    </View>
+  );
+}
+
+/** خلفية الشاشات: لون كريمي مع الزخرفة الإسلامية خافتة جداً حتى لا تشغل عن النص. */
+export function Screen({ children }: { children: React.ReactNode }) {
+  const { colors, isDark } = useTheme();
+  return (
+    <View style={{ flex: 1, backgroundColor: colors.background }}>
+      <IslamicPattern id="screen-pattern" color={isDark ? GOLD : colors.primary} opacity={isDark ? 0.07 : 0.09} tile={96} />
+      {children}
     </View>
   );
 }
@@ -66,7 +81,7 @@ export const textStyles = StyleSheet.create({
 });
 
 const styles = StyleSheet.create({
-  header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg },
+  header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg, overflow: 'hidden', borderBottomWidth: 3, borderBottomColor: GOLD },
   backBtn: { padding: Spacing.xs, marginEnd: Spacing.sm },
   headerIcon: { width: 52, height: 52, marginEnd: Spacing.md },
   headerTitle: { color: '#FFF', fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.xl, textAlign: rtlText },

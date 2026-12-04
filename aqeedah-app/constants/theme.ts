@@ -14,14 +14,14 @@ export const rtlText: 'left' | 'right' = (Platform.OS !== 'web' && I18nManager.i
 export const rtlFlexEnd:'flex-start' | 'flex-end' = (Platform.OS === 'web' || I18nManager.isRTL) ? 'flex-end' : 'flex-start';
 
 export const Colors = {
-  primary: '#1B4965',
-  primaryDark: '#123349',
-  primaryLight: '#E6EEF4',
+  primary: '#0E5E3A',
+  primaryDark: '#08432A',
+  primaryLight: '#E8F3EC',
   secondary: '#BF953F',
   secondaryLight: '#F5ECD7',
   gold: '#D4AF37',
   goldLight: '#FFF8E7',
-  background: '#FAFAF5',
+  background: '#FBF7EC',
   surface: '#FFFFFF',
   surfaceVariant: '#F5F5F0',
   stripe: '#F0F1F3',
@@ -43,15 +43,15 @@ export const Colors = {
 };
 
 export const DarkColors = {
-  primary: '#4A90C2',
-  primaryDark: '#1B4965',
-  primaryLight: '#16283A',
+  primary: '#3DAA74',
+  primaryDark: '#0E5E3A',
+  primaryLight: '#132A1F',
   secondary: '#D4AF37',
   secondaryLight: '#2A2515',
   gold: '#D4AF37',
   goldLight: '#2A2515',
-  background: '#0B0F19',
-  surface: '#111827',
+  background: '#0A130E',
+  surface: '#112018',
   surfaceVariant: '#1F2937',
   stripe: '#1A2230',
   text: '#FFFFFF',

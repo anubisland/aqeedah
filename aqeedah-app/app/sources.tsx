@@ -3,13 +3,13 @@ import React from 'react';
 import { ScrollView, View, Text, Linking } from 'react-native';
 import { useTheme } from '../context/ThemeContext';
 import { getBooks, getLevels } from '../data';
-import { ScreenHeader, Card, textStyles } from '../components/ui';
+import { Screen, ScreenHeader, Card, textStyles } from '../components/ui';
 import { Spacing } from '../constants/theme';
 
 export default function SourcesScreen() {
   const { colors } = useTheme();
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Screen>
       <ScreenHeader title="المصادر ومنهج التطبيق" back />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
         <Card>
@@ -35,6 +35,6 @@ export default function SourcesScreen() {
           النصوص من المكتبة الشاملة (shamela.ws)، والتخريج يُراجَع على الموسوعة العقدية في الدرر السنية (dorar.net).
         </Text>
       </ScrollView>
-    </View>
+    </Screen>
   );
 }

@@ -5,10 +5,10 @@ import { router } from 'expo-router';
 import { useTheme } from '../../context/ThemeContext';
 import { useProgress } from '../../context/ProgressContext';
 import { FONT_SCALES, setFontScale, useFontScale } from '../../services/fontScale';
-import { ScreenHeader, Card, PrimaryButton, textStyles } from '../../components/ui';
+import { Screen, ScreenHeader, Card, PrimaryButton, textStyles } from '../../components/ui';
 import { BorderRadius, Spacing, rtlRow } from '../../constants/theme';
 
-const APP_VERSION = '1.2.0';
+const APP_VERSION = '1.3.0';
 
 export default function MoreScreen() {
   const { colors, isDark, toggleTheme } = useTheme();
@@ -28,7 +28,7 @@ export default function MoreScreen() {
   };
 
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
+    <Screen>
       <ScreenHeader title="الإعدادات" />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
         <Card>
@@ -59,6 +59,6 @@ export default function MoreScreen() {
           دروس في العقيدة والتوحيد — الإصدار {APP_VERSION} — أنوبيسلاند
         </Text>
       </ScrollView>
-    </View>
+    </Screen>
   );
 }

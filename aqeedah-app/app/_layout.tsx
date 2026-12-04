@@ -11,7 +11,7 @@ import { ThemeProvider } from '../context/ThemeContext';
 import { ProgressProvider } from '../context/ProgressContext';
 
 const BASE = '/aqeedah';
-const PRIMARY = '#1B4965';
+const PRIMARY = '#0E5E3A';
 
 // Force RTL immediately at bundle evaluation time
 I18nManager.allowRTL(true);

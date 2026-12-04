@@ -1,66 +1,76 @@
-// اختبار ما بعد الدرس: سؤال تلو سؤال، ثم النتيجة والدرس التالي
+// اختبار اختياري: لدرس أو وحدة أو مستوى أو أسئلة عشوائية أو للأخطاء. لا يقفل شيئاً.
 import React, { useState } from 'react';
 import { ScrollView, View, Text } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTheme } from '../../context/ThemeContext';
-import { PASS_SCORE, useProgress } from '../../context/ProgressContext';
-import { getLesson, getNextLesson } from '../../data';
+import { useProgress } from '../../context/ProgressContext';
+import { buildQuizSet, lessonOfSet } from '../../services/quizSets';
 import { QuestionView, correctIndex } from '../../components/QuestionView';
-import { ScreenHeader, Card, PrimaryButton, ProgressBar, textStyles } from '../../components/ui';
+import { Screen, ScreenHeader, Card, PrimaryButton, ProgressBar, textStyles } from '../../components/ui';
 import { Spacing } from '../../constants/theme';
 
 export default function QuizScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
+  const setId = decodeURIComponent(id ?? '');
   const { colors } = useTheme();
-  const { recordQuiz } = useProgress();
-  const lesson = getLesson(id);
+  const { mistakes, answerReview } = useProgress();
+  // يُبنى مرة واحدة عند فتح الشاشة، حتى لا تتغيّر الأسئلة العشوائية أثناء الحل
+  const [set] = useState(() => buildQuizSet(setId, mistakes));
   const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<(number | null)[]>(() => lesson?.questions.map(() => null) ?? []);
+  const [answers, setAnswers] = useState<(number | null)[]>(() => set?.questions.map(() => null) ?? []);
   const [finished, setFinished] = useState(false);
 
-  if (!lesson) return <ScreenHeader title="الاختبار غير موجود" back />;
-  const qs = lesson.questions;
-  const q = qs[index];
+  if (!set) return <ScreenHeader title="الاختبار غير موجود" back />;
+  const qs = set.questions;
+
+  if (qs.length === 0) {
+    return (
+      <Screen>
+        <ScreenHeader title={set.title} back />
+        <View style={{ padding: Spacing.lg }}>
+          <Card>
+            <Text style={[textStyles.body, { color: colors.text }]}>لا توجد أسئلة هنا بعد.</Text>
+          </Card>
+        </View>
+      </Screen>
+    );
+  }
 
   const finish = () => {
-    const right = qs.filter((qq, i) => answers[i] === correctIndex(qq));
-    const wrong = qs.filter((qq, i) => answers[i] !== correctIndex(qq));
-    recordQuiz(lesson.id, right.length / qs.length, wrong.map((x) => x.id), right.map((x) => x.id));
+    qs.forEach((q, i) => answerReview(q.id, answers[i] === correctIndex(q)));
     setFinished(true);
   };
 
   if (finished) {
-    const score = qs.filter((qq, i) => answers[i] === correctIndex(qq)).length / qs.length;
-    const passed = score >= PASS_SCORE;
-    const next = getNextLesson(lesson.id);
+    const right = qs.filter((q, i) => answers[i] === correctIndex(q)).length;
+    const lessonId = lessonOfSet(setId);
     return (
-      <View style={{ flex: 1, backgroundColor: colors.background }}>
-        <ScreenHeader title="نتيجة الاختبار" subtitle={lesson.title} back />
+      <Screen>
+        <ScreenHeader title="النتيجة" subtitle={set.title} back />
         <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
           <Card>
-            <Text style={[textStyles.title, { color: passed ? colors.success : colors.error, fontSize: 30, textAlign: 'center' }]}>
-              {Math.round(score * 100)}٪
+            <Text style={[textStyles.title, { color: colors.primary, fontSize: 30, textAlign: 'center' }]}>
+              {right} من {qs.length}
             </Text>
             <Text style={[textStyles.body, { color: colors.text, textAlign: 'center' }]}>
-              {passed ? 'أحسنت! اجتزت الدرس، وفتح لك الدرس التالي.' : `تحتاج ${Math.round(PASS_SCORE * 100)}٪ للاجتياز. راجع الدرس وأعد المحاولة.`}
+              {right === qs.length ? 'أحسنت، أجبت عن الأسئلة كلها إجابة صحيحة.' : 'الأسئلة التي أخطأت فيها حُفظت في «مراجعة أخطائي».'}
             </Text>
           </Card>
-          {passed && next && <PrimaryButton label={`الدرس التالي: ${next.title}`} onPress={() => router.replace(`/lesson/${next.id}`)} />}
-          {!passed && <PrimaryButton label="مراجعة الدرس" onPress={() => router.replace(`/lesson/${lesson.id}`)} />}
-          <PrimaryButton label="الرئيسية" color={colors.textLight} onPress={() => router.replace('/')} />
+          {lessonId && <PrimaryButton label="العودة إلى الدرس" onPress={() => router.replace(`/lesson/${lessonId}`)} />}
+          <PrimaryButton label="اختبر نفسك" color={colors.textLight} onPress={() => router.replace('/practice')} />
         </ScrollView>
-      </View>
+      </Screen>
     );
   }
 
   const chosen = answers[index];
   return (
-    <View style={{ flex: 1, backgroundColor: colors.background }}>
-      <ScreenHeader title={`السؤال ${index + 1} من ${qs.length}`} subtitle={lesson.title} back />
+    <Screen>
+      <ScreenHeader title={`السؤال ${index + 1} من ${qs.length}`} subtitle={set.title} back />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
         <ProgressBar value={(index + (chosen !== null ? 1 : 0)) / qs.length} />
         <View style={{ height: Spacing.lg }} />
-        <QuestionView key={q.id} q={q} chosen={chosen} onChoose={(i) => setAnswers((a) => a.map((v, k) => (k === index ? i : v)))} />
+        <QuestionView key={qs[index].id} q={qs[index]} chosen={chosen} onChoose={(i) => setAnswers((a) => a.map((v, k) => (k === index ? i : v)))} />
         {chosen !== null && (
           <PrimaryButton
             label={index + 1 < qs.length ? 'التالي' : 'عرض النتيجة'}
@@ -68,6 +78,6 @@ export default function QuizScreen() {
           />
         )}
       </ScrollView>
-    </View>
+    </Screen>
   );
 }
