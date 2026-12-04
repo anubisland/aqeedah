@@ -6,6 +6,7 @@ export const BOOKS: Book[] = [
   { id: 'usool-uthaymeen', title: 'شرح ثلاثة الأصول', author: 'محمد بن صالح العثيمين', level: 'foundation', shamelaId: 11257 },
   { id: 'usool-fawzan', title: 'شرح ثلاثة الأصول', author: 'صالح الفوزان', level: 'foundation', shamelaId: 8600 },
   { id: 'qawaid-arba', title: 'القواعد الأربع', author: 'محمد بن عبد الوهاب', level: 'foundation', shamelaId: 239 },
+  { id: 'qawaid-fawzan', title: 'شرح القواعد الأربع', author: 'صالح الفوزان', level: 'foundation', shamelaId: 11252 },
   { id: 'aalam-sunna', title: 'أعلام السنة المنشورة', author: 'حافظ الحكمي', level: 'foundation', shamelaId: 30821 },
   { id: 'kitab-tawheed', title: 'كتاب التوحيد', author: 'محمد بن عبد الوهاب', level: 'intermediate', shamelaId: 11334 },
   { id: 'fath-majeed', title: 'فتح المجيد شرح كتاب التوحيد', author: 'عبد الرحمن بن حسن آل الشيخ', level: 'intermediate', shamelaId: 2386 },
