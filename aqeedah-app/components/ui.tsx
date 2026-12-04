@@ -14,10 +14,13 @@ const APP_ICON = require('../assets/images/header-icon-256.png');
 
 /** hero: ترويسة الشاشة الرئيسية، اسم التطبيق فيها بأكبر خط وبلون ذهبي مضيء. */
 export function ScreenHeader({ title, subtitle, back, color, icon = APP_ICON, hero }: { title: string; subtitle?: string; back?: boolean; color?: string; icon?: ImageSourcePropType; hero?: boolean }) {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   return (
-    <View style={[styles.header, { backgroundColor: color ?? colors.primary, paddingTop: insets.top + Spacing.md }]}>
+    <>
+    {/* شريط حالة الجهاز يبقى بلون محايد، لا يمتد إليه لون الترويسة */}
+    <View style={{ height: insets.top, backgroundColor: isDark ? '#000' : '#FFF' }} />
+    <View style={[styles.header, { backgroundColor: color ?? colors.primary, paddingTop: Spacing.md }]}>
       <IslamicPattern id="header-pattern" color={GOLD} opacity={0.32} tile={64} />
       <View style={{ flexDirection: rtlRow, alignItems: 'center' }}>
         {back && (
@@ -34,6 +37,7 @@ export function ScreenHeader({ title, subtitle, back, color, icon = APP_ICON, he
         </View>
       </View>
     </View>
+    </>
   );
 }
 

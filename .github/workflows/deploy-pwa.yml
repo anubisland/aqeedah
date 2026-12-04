@@ -43,6 +43,10 @@ jobs:
           sed -i 's/<html lang="en">/<html lang="ar" dir="rtl">/g' aqeedah-app/dist/index.html
           sed -i 's/<style id="expo-reset">/<style id="expo-reset">\n      html, body, #root { direction: rtl !important; text-align: right !important; }\n/g' aqeedah-app/dist/index.html
           sed -i 's/<title>.*<\/title>/<title>دروس في العقيدة والتوحيد<\/title>/g' aqeedah-app/dist/index.html
+          # expo-router's <Head> is not rendered into the static page, so add the PWA tags here.
+          # theme-color white keeps the phone's status bar white instead of the header green.
+          sed -i 's#</head>#<meta name="theme-color" content="\#FFFFFF" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-status-bar-style" content="default" /><link rel="manifest" href="/aqeedah/manifest.json" /><link rel="apple-touch-icon" href="/aqeedah/icons/icon-192.png" /></head>#' aqeedah-app/dist/index.html
+          grep -q 'name="theme-color"' aqeedah-app/dist/index.html || { echo '::error::PWA meta tags missing'; exit 1; }
           cp aqeedah-app/dist/index.html aqeedah-app/dist/404.html
           touch aqeedah-app/dist/.nojekyll
           cp -r aqeedah-app/public/. aqeedah-app/dist/

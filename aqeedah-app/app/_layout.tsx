@@ -7,7 +7,8 @@ import { I18nManager, View, ActivityIndicator, Platform } from 'react-native';
 import { useFonts } from 'expo-font';
 import { Ionicons } from '@expo/vector-icons';
 import * as SplashScreen from 'expo-splash-screen';
-import { ThemeProvider } from '../context/ThemeContext';
+import { StatusBar } from 'expo-status-bar';
+import { ThemeProvider, useTheme } from '../context/ThemeContext';
 import { ProgressProvider } from '../context/ProgressContext';
 
 const BASE = '/aqeedah';
@@ -48,6 +49,12 @@ function useServiceWorker() {
   }, []);
 }
 
+/** أيقونات شريط الحالة داكنة على الأبيض، وفاتحة على الأسود في الوضع الليلي. */
+function AppStatusBar() {
+  const { isDark } = useTheme();
+  return <StatusBar style={isDark ? 'light' : 'dark'} backgroundColor={isDark ? '#000000' : '#FFFFFF'} translucent={false} />;
+}
+
 export default function RootLayout() {
   const [fontsLoaded, fontError] = useFonts({
     ...Ionicons.font,
@@ -85,17 +92,19 @@ export default function RootLayout() {
         <Head>
           <title>دروس في العقيدة والتوحيد</title>
           <meta name="description" content="دروس متدرجة في العقيدة والتوحيد على منهج أهل السنة والجماعة" />
-          <meta name="theme-color" content={PRIMARY} />
+          <meta name="theme-color" content="#FFFFFF" />
           <link rel="manifest" href={`${BASE}/manifest.json`} />
           <link rel="icon" type="image/png" href={`${BASE}/favicon.png`} />
           <link rel="apple-touch-icon" href={`${BASE}/icons/icon-192.png`} />
           <meta name="apple-mobile-web-app-capable" content="yes" />
+          <meta name="apple-mobile-web-app-status-bar-style" content="default" />
           <meta name="apple-mobile-web-app-title" content="العقيدة" />
           <style>{`html, body, #root { direction: rtl !important; text-align: right !important; }`}</style>
         </Head>
       )}
       {/* key: remount screens so styles re-read the new text size (native) */}
       <ThemeProvider key={`font-scale-${fontScale}`}>
+        <AppStatusBar />
         <ProgressProvider>
           <Stack screenOptions={{ headerShown: false }}>
             <Stack.Screen name="(tabs)" />

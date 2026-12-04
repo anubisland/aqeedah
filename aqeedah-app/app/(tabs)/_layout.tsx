@@ -13,6 +13,9 @@ const TAB_CONFIG: { [key: string]: { title: string; icon: keyof typeof Ionicons.
   more: { title: 'الإعدادات', icon: 'settings', activeColor: '#16A085' },
 };
 
+// أخضر أفتح من الترويسة وأغمق من خلفيات المستويات
+const TAB_BAR_GREEN = '#2E7D52';
+
 function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { colors } = useTheme();
 
@@ -21,8 +24,8 @@ function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
       style={[
         styles.tabBarContainer,
         {
-          backgroundColor: colors.surface,
-          borderTopColor: colors.border,
+          backgroundColor: TAB_BAR_GREEN,
+          borderTopColor: '#D4AF37',
           flexDirection: rtlRow,
         },
       ]}
@@ -54,8 +57,9 @@ function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
           });
         };
 
-        const activeColor = conf.activeColor;
-        const inactiveColor = '#94A3B8';
+        // على الخلفية الخضراء: الذهبي للتبويب النشط، والكريمي الفاتح للبقية
+        const activeColor = '#FFE08A';
+        const inactiveColor = '#DCEFE3';
 
         return (
           <TouchableOpacity
@@ -71,7 +75,7 @@ function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
             <View
               style={[
                 styles.iconContainer,
-                isFocused && { backgroundColor: activeColor + '18' },
+                isFocused && { backgroundColor: 'rgba(255, 255, 255, 0.16)' },
               ]}
             >
               <Ionicons
