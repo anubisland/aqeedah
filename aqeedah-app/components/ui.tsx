@@ -82,7 +82,7 @@ export const textStyles = StyleSheet.create({
 });
 
 const styles = StyleSheet.create({
-  header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg, overflow: 'hidden', borderBottomWidth: 3, borderBottomColor: GOLD },
+  header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg, overflow: 'hidden', borderBottomWidth: 3, borderBottomColor: GOLD, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
   backBtn: { padding: Spacing.xs, marginEnd: Spacing.sm },
   headerIcon: { width: 52, height: 52 },
   headerIconGap: { width: Spacing.lg },
