@@ -37,7 +37,7 @@ export const LEVELS: Level[] = [
   {
     id: 'advanced', order: 3, title: 'المستوى المتقدم', icon: 'library', color: '#7A4E2D', tint: '#F7EFE6',
     goal: 'دراسة النصوص المطوّلة والتأصيل العقدي والقدرة على الرد العلمي',
-    unitIds: ['a1-sifat-uluww', 'a2-qada-qadar', 'a3-shafaa', 'a4-barzakh-akhira', 'a5-istidlal', 'a6-malaika', 'a7-rusul', 'a8-ashrat'],
+    unitIds: ['a1-sifat-uluww', 'a2-qada-qadar', 'a3-shafaa', 'a4-barzakh-akhira', 'a5-istidlal', 'a6-malaika', 'a7-rusul', 'a8-ashrat', 'a9-qiyama'],
   },
 ];
 
@@ -64,6 +64,7 @@ export const UNITS: Unit[] = [
   { id: 'a6-malaika', levelId: 'advanced', order: 6, title: 'عالم الملائكة', description: 'من سلسلة العقيدة للأشقر', lessonIds: ['a6-01', 'a6-02'] },
   { id: 'a7-rusul', levelId: 'advanced', order: 7, title: 'الرسل والرسالات', description: 'من سلسلة العقيدة للأشقر', lessonIds: ['a7-01'] },
   { id: 'a8-ashrat', levelId: 'advanced', order: 8, title: 'أشراط الساعة', description: 'من القيامة الصغرى للأشقر', lessonIds: ['a8-01', 'a8-02'] },
+  { id: 'a9-qiyama', levelId: 'advanced', order: 9, title: 'القيامة الكبرى', description: 'من كتاب القيامة الكبرى للأشقر: من النفخ في الصور إلى دار القرار', lessonIds: ['a9-01', 'a9-02', 'a9-03', 'a9-04', 'a9-05', 'a9-06', 'a9-07'] },
 ];
 
 
