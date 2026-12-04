@@ -8,7 +8,7 @@ import { FONT_SCALES, setFontScale, useFontScale } from '../../services/fontScal
 import { Screen, ScreenHeader, Card, PrimaryButton, textStyles } from '../../components/ui';
 import { BorderRadius, Spacing, rtlRow } from '../../constants/theme';
 
-const APP_VERSION = '1.6.3';
+const APP_VERSION = '1.6.4';
 
 export default function MoreScreen() {
   const { colors, isDark, toggleTheme } = useTheme();
@@ -52,7 +52,8 @@ export default function MoreScreen() {
           </View>
         </Card>
         <Card onPress={() => router.push('/sources')}>
-          <Text style={[textStyles.title, { color: colors.text }]}>المصادر ومنهج التطبيق</Text>
+          <Text style={[textStyles.title, { color: colors.text }]}>المصادر وتوثيقها</Text>
+          <Text style={[textStyles.small, { color: colors.textLight }]}>الكتب التي أُخذ منها التطبيق، وطريقة النقل من كل كتاب</Text>
         </Card>
         <PrimaryButton label="إعادة ضبط التقدّم" color={colors.error} onPress={confirmReset} />
         <Text style={[textStyles.small, { color: colors.textLight, textAlign: 'center', marginTop: Spacing.lg }]}>
