@@ -11,7 +11,7 @@ import { Spacing, rtlRow } from '../../constants/theme';
 
 export default function LevelScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { isRead } = useProgress();
   const level = getLevel(id);
   if (!level) return <ScreenHeader title="المستوى غير موجود" back />;
@@ -21,7 +21,7 @@ export default function LevelScreen() {
       <ScreenHeader title={level.title} subtitle={level.goal} back color={level.color} />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
         {getUnitsOfLevel(level.id).map((unit) => (
-          <Card key={unit.id}>
+          <Card key={unit.id} style={isDark ? undefined : { backgroundColor: level.tint, borderColor: level.color + '33' }}>
             <Text style={[textStyles.title, { color: colors.text }]}>{unit.order}. {unit.title}</Text>
             <Text style={[textStyles.small, { color: colors.textLight, marginBottom: Spacing.sm }]}>{unit.description}</Text>
             {unit.lessonIds.length === 0 && <Text style={[textStyles.small, { color: colors.warning }]}>دروس هذه الوحدة قيد الإعداد</Text>}

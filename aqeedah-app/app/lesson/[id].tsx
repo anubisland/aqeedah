@@ -6,7 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useTheme } from '../../context/ThemeContext';
 import { useProgress } from '../../context/ProgressContext';
-import { getBook, getLesson, getNextLesson, getUnit } from '../../data';
+import { getBook, getLesson, getLevelOfLesson, getNextLesson, getUnit } from '../../data';
 import { LessonBlockView } from '../../components/LessonBlockView';
 import { Screen, ScreenHeader, Card, PrimaryButton, textStyles } from '../../components/ui';
 import { BorderRadius, Spacing, rtlRow } from '../../constants/theme';
@@ -29,7 +29,7 @@ function KeepAwake() {
 
 export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { setLastLesson, isRead, setRead } = useProgress();
   const [presenting, setPresenting] = useState(false);
   const lesson = getLesson(id);
@@ -39,13 +39,16 @@ export default function LessonScreen() {
   }, [lesson, setLastLesson]);
 
   if (!lesson) return <ScreenHeader title="الدرس غير موجود" back />;
+  const level = getLevelOfLesson(lesson.id);
+  const accent = level?.color ?? colors.primary;
+  const tint = !isDark && level ? level.tint : undefined;
   const read = isRead(lesson.id);
   const next = getNextLesson(lesson.id);
 
   return (
     <Screen>
       {presenting && <KeepAwake />}
-      <ScreenHeader title={lesson.title} subtitle={getUnit(lesson.unitId)?.title} back />
+      <ScreenHeader title={lesson.title} subtitle={`${level?.title ?? ''} · ${getUnit(lesson.unitId)?.title ?? ''}`} back color={accent} />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg, paddingBottom: Spacing.huge }}>
         <View style={[styles.toolbar, { flexDirection: rtlRow }]}>
           <Text style={[textStyles.small, { color: colors.textLight, flex: 1 }]}>
@@ -55,10 +58,10 @@ export default function LessonScreen() {
             accessibilityRole="switch"
             accessibilityState={{ checked: presenting }}
             onPress={() => setPresenting((p) => !p)}
-            style={[styles.chip, { flexDirection: rtlRow, backgroundColor: presenting ? colors.primary : colors.surface, borderColor: colors.primary }]}
+            style={[styles.chip, { flexDirection: rtlRow, backgroundColor: presenting ? accent : colors.surface, borderColor: accent }]}
           >
-            <Ionicons name="easel" size={16} color={presenting ? '#FFF' : colors.primary} />
-            <Text style={[textStyles.small, { color: presenting ? '#FFF' : colors.primary, marginStart: Spacing.xs }]}>وضع الإلقاء</Text>
+            <Ionicons name="easel" size={16} color={presenting ? '#FFF' : accent} />
+            <Text style={[textStyles.small, { color: presenting ? '#FFF' : accent, marginStart: Spacing.xs }]}>وضع الإلقاء</Text>
           </TouchableOpacity>
         </View>
 
@@ -67,8 +70,8 @@ export default function LessonScreen() {
         )}
 
         {!presenting && (
-          <Card>
-            <Text style={[textStyles.title, { color: colors.primary, marginBottom: Spacing.sm }]}>عناصر الدرس</Text>
+          <Card style={tint ? { backgroundColor: tint, borderColor: accent + '33' } : undefined}>
+            <Text style={[textStyles.title, { color: accent, marginBottom: Spacing.sm }]}>عناصر الدرس</Text>
             {lesson.objectives.map((o, i) => (
               <Text key={i} style={[textStyles.body, { color: colors.text }]}>• {o}</Text>
             ))}
@@ -76,7 +79,7 @@ export default function LessonScreen() {
         )}
 
         {lesson.blocks.map((b, i) => (
-          <LessonBlockView key={i} block={b} large={presenting} />
+          <LessonBlockView key={i} block={b} large={presenting} accent={accent} tint={tint} />
         ))}
 
         <Text style={[textStyles.small, { color: colors.textLight, marginBottom: Spacing.md }]}>
@@ -85,12 +88,12 @@ export default function LessonScreen() {
 
         <PrimaryButton
           label={read ? '✓ قرأت هذا الدرس' : 'أتممت قراءة الدرس'}
-          color={read ? colors.success : colors.primary}
+          color={read ? colors.success : accent}
           onPress={() => setRead(lesson.id, !read)}
         />
-        {next && <PrimaryButton label={`الدرس التالي: ${next.title}`} color={colors.primaryDark} onPress={() => router.replace(`/lesson/${next.id}`)} />}
+        {next && <PrimaryButton label={`الدرس التالي: ${next.title}`} color={getLevelOfLesson(next.id)?.color ?? accent} onPress={() => router.replace(`/lesson/${next.id}`)} />}
         <TouchableOpacity onPress={() => router.push(`/quiz/${encodeURIComponent(`lesson:${lesson.id}`)}`)} style={styles.quizLink}>
-          <Text style={[textStyles.small, { color: colors.primary, textAlign: 'center' }]}>
+          <Text style={[textStyles.small, { color: accent, textAlign: 'center' }]}>
             اختبر فهمك لهذا الدرس ({lesson.questions.length} أسئلة) — اختياري
           </Text>
         </TouchableOpacity>

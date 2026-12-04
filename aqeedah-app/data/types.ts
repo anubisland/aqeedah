@@ -63,6 +63,7 @@ export interface Level {
   title: string;
   goal: string;
   color: string;
+  tint: string; // خلفية هادئة لبطاقات المستوى في الوضع النهاري
   icon: string;
   unitIds: string[];
 }

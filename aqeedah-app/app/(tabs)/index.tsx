@@ -13,7 +13,7 @@ import { Spacing, rtlRow } from '../../constants/theme';
 const HEADER_ICON = require('../../assets/images/header-icon-256.png');
 
 export default function HomeScreen() {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { isRead, mistakes, storageError } = useProgress();
   const next = nextLessonToRead(isRead);
 
@@ -40,7 +40,7 @@ export default function HomeScreen() {
         {getLevels().map((lv) => {
           const c = levelCompletion(lv.id, isRead);
           return (
-            <Card key={lv.id} onPress={() => router.push(`/level/${lv.id}`)}>
+            <Card key={lv.id} onPress={() => router.push(`/level/${lv.id}`)} style={isDark ? undefined : { backgroundColor: lv.tint, borderColor: lv.color + '33' }}>
               <View style={{ flexDirection: rtlRow, alignItems: 'center', marginBottom: Spacing.sm }}>
                 <Ionicons name={lv.icon as any} size={22} color={lv.color} />
                 <Text style={[textStyles.title, { color: colors.text, marginStart: Spacing.sm, flex: 1 }]}>{lv.title}</Text>

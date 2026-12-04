@@ -10,7 +10,7 @@ import { Screen, ScreenHeader, Card, ProgressBar, textStyles } from '../../compo
 import { Spacing } from '../../constants/theme';
 
 export default function LevelsScreen() {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { isRead } = useProgress();
   return (
     <Screen>
@@ -19,7 +19,7 @@ export default function LevelsScreen() {
         {getLevels().map((lv) => {
           const c = levelCompletion(lv.id, isRead);
           return (
-            <Card key={lv.id} onPress={() => router.push(`/level/${lv.id}`)} style={{ borderRightWidth: 5, borderRightColor: lv.color }}>
+            <Card key={lv.id} onPress={() => router.push(`/level/${lv.id}`)} style={{ borderRightWidth: 5, borderRightColor: lv.color, ...(isDark ? null : { backgroundColor: lv.tint }) }}>
               <Text style={[textStyles.title, { color: lv.color }]}>{lv.order}. {lv.title}</Text>
               <Text style={[textStyles.body, { color: colors.textSecondary, marginVertical: Spacing.sm }]}>{lv.goal}</Text>
               <ProgressBar value={c.ratio} color={lv.color} />

@@ -24,6 +24,7 @@ export function ScreenHeader({ title, subtitle, back, color, icon }: { title: st
         )}
         {/* In RTL the first item in the row sits on the right, beside the title */}
         {icon && <Image source={icon} style={styles.headerIcon} resizeMode="contain" accessibilityIgnoresInvertColors />}
+        {icon && <View style={styles.headerIconGap} />}
         <View style={{ flex: 1 }}>
           <Text style={styles.headerTitle}>{title}</Text>
           {!!subtitle && <Text style={styles.headerSub}>{subtitle}</Text>}
@@ -83,7 +84,8 @@ export const textStyles = StyleSheet.create({
 const styles = StyleSheet.create({
   header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg, overflow: 'hidden', borderBottomWidth: 3, borderBottomColor: GOLD },
   backBtn: { padding: Spacing.xs, marginEnd: Spacing.sm },
-  headerIcon: { width: 52, height: 52, marginEnd: Spacing.md },
+  headerIcon: { width: 52, height: 52 },
+  headerIconGap: { width: Spacing.lg },
   headerTitle: { color: '#FFF', fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.xl, textAlign: rtlText },
   headerSub: { color: '#E2E8F0', fontFamily: Fonts.arabic.regular, fontSize: Fonts.sizes.sm, marginTop: 2, textAlign: rtlText },
   track: { height: 8, borderRadius: 4, overflow: 'hidden', width: '100%' },

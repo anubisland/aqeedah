@@ -32,14 +32,17 @@ function EvidenceView({ ev, note, big }: { ev: Evidence; note?: string; big?: Bi
 }
 
 /** في «وضع الإلقاء» يُكبَّر النص ليُقرأ من مسافة. */
-export function LessonBlockView({ block, large }: { block: LessonBlock; large?: boolean }) {
+export function LessonBlockView({ block, large, accent, tint }: { block: LessonBlock; large?: boolean; accent?: string; tint?: string }) {
   const big = large ? bigStyles : undefined;
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
+  // لون المستوى للمتن والتعريف والخلاصة، حتى يُعرف مستوى الدرس من لونه
+  const main = accent ?? colors.primary;
+  const soft = !isDark && tint ? tint : colors.primaryLight;
   switch (block.type) {
     case 'matn':
       return (
-        <View style={[styles.box, { backgroundColor: colors.primaryLight, borderColor: colors.primary }]}>
-          <Text style={[styles.tag, { color: colors.primary }]}>قال المصنف — {getBook(block.bookId)?.title}</Text>
+        <View style={[styles.box, { backgroundColor: soft, borderColor: main }]}>
+          <Text style={[styles.tag, { color: main }]}>قال المصنف — {getBook(block.bookId)?.title}</Text>
           <Text style={[textStyles.matn, big?.matn, { color: colors.text }]}>{block.text}</Text>
         </View>
       );
@@ -47,8 +50,8 @@ export function LessonBlockView({ block, large }: { block: LessonBlock; large?: 
       return <Text style={[textStyles.body, big?.body, { color: colors.textSecondary, marginBottom: Spacing.lg }]}>{block.text}</Text>;
     case 'definition':
       return (
-        <View style={[styles.box, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-          <Text style={[textStyles.title, { color: colors.primary }]}>تعريف «{block.term}»</Text>
+        <View style={[styles.box, { backgroundColor: colors.surface, borderColor: main }]}>
+          <Text style={[textStyles.title, { color: main }]}>تعريف «{block.term}»</Text>
           {!!block.lughawi && <Text style={[textStyles.body, big?.body, { color: colors.text }]}>لغةً: {block.lughawi}</Text>}
           <Text style={[textStyles.body, big?.body, { color: colors.text }]}>اصطلاحاً: {block.istilahi}</Text>
         </View>
@@ -66,8 +69,8 @@ export function LessonBlockView({ block, large }: { block: LessonBlock; large?: 
       );
     case 'summary':
       return (
-        <View style={[styles.box, { backgroundColor: colors.successLight, borderColor: colors.success }]}>
-          <Text style={[styles.tag, { color: colors.success }]}>خلاصة الدرس</Text>
+        <View style={[styles.box, { backgroundColor: soft, borderColor: main }]}>
+          <Text style={[styles.tag, { color: main }]}>خلاصة الدرس</Text>
           {block.points.map((p, i) => (
             <Text key={i} style={[textStyles.body, big?.body, { color: colors.text }]}>• {p}</Text>
           ))}

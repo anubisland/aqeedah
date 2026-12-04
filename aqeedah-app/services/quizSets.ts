@@ -1,6 +1,6 @@
 // مجموعات أسئلة «اختبر نفسك»: لدرس، أو لوحدة، أو لمستوى، أو عشوائية، أو للأخطاء.
 // المعرّف يأتي من مسار الشاشة: lesson:f1-01 | unit:f1-usool | level:foundation | random | mistakes
-import { getAllReadyLessonsInOrder, getLesson, getLevel, getReadyLessonsOfUnit, getUnit, getUnitsOfLevel } from '../data';
+import { getAllReadyLessonsInOrder, getLesson, getLevel, getLevelOfLesson, getReadyLessonsOfUnit, getUnit, getUnitsOfLevel } from '../data';
 import { Question } from '../data/types';
 
 export const RANDOM_COUNT = 10;
@@ -8,6 +8,7 @@ export const RANDOM_COUNT = 10;
 export interface QuizSet {
   title: string;
   questions: Question[];
+  color?: string; // لون المستوى إن كانت المجموعة من مستوى واحد
 }
 
 function shuffle<T>(items: T[]): T[] {
@@ -26,16 +27,16 @@ export function buildQuizSet(setId: string, mistakes: string[]): QuizSet | undef
   switch (kind) {
     case 'lesson': {
       const l = getLesson(ref);
-      return l && { title: l.title, questions: l.questions };
+      return l && { title: l.title, questions: l.questions, color: getLevelOfLesson(l.id)?.color };
     }
     case 'unit': {
       const u = getUnit(ref);
-      return u && { title: `وحدة: ${u.title}`, questions: getReadyLessonsOfUnit(u.id).flatMap((l) => l.questions) };
+      return u && { title: `وحدة: ${u.title}`, questions: getReadyLessonsOfUnit(u.id).flatMap((l) => l.questions), color: getLevel(u.levelId)?.color };
     }
     case 'level': {
       const lv = getLevel(ref);
       const qs = lv ? getUnitsOfLevel(lv.id).flatMap((u) => getReadyLessonsOfUnit(u.id).flatMap((l) => l.questions)) : [];
-      return lv && { title: lv.title, questions: shuffle(qs).slice(0, 20) };
+      return lv && { title: lv.title, questions: shuffle(qs).slice(0, 20), color: lv.color };
     }
     case 'random':
       return { title: 'أسئلة عشوائية', questions: shuffle(allQuestions()).slice(0, RANDOM_COUNT) };

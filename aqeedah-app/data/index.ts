@@ -42,6 +42,12 @@ export const getEvidence = (id: string) => evidenceMap.get(id);
 export const getBook = (id: string): Book | undefined => bookMap.get(id);
 export const getBooks = () => BOOKS;
 
+/** المستوى الذي ينتمي إليه الدرس — لتلوين صفحته بلون مستواه. */
+export const getLevelOfLesson = (lessonId: string): Level | undefined => {
+  const unit = getUnit(lessonMap.get(lessonId)?.unitId ?? '');
+  return unit && getLevel(unit.levelId);
+};
+
 /** الدروس الجاهزة في وحدة، مرتبة. */
 export const getReadyLessonsOfUnit = (unitId: string): Lesson[] =>
   (getUnit(unitId)?.lessonIds ?? []).map((id) => lessonMap.get(id)).filter((l): l is Lesson => !!l);

@@ -26,7 +26,7 @@ export default function QuizScreen() {
   if (qs.length === 0) {
     return (
       <Screen>
-        <ScreenHeader title={set.title} back />
+        <ScreenHeader title={set.title} back color={set.color} />
         <View style={{ padding: Spacing.lg }}>
           <Card>
             <Text style={[textStyles.body, { color: colors.text }]}>لا توجد أسئلة هنا بعد.</Text>
@@ -46,7 +46,7 @@ export default function QuizScreen() {
     const lessonId = lessonOfSet(setId);
     return (
       <Screen>
-        <ScreenHeader title="النتيجة" subtitle={set.title} back />
+        <ScreenHeader title="النتيجة" subtitle={set.title} back color={set.color} />
         <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
           <Card>
             <Text style={[textStyles.title, { color: colors.primary, fontSize: 30, textAlign: 'center' }]}>
@@ -66,9 +66,9 @@ export default function QuizScreen() {
   const chosen = answers[index];
   return (
     <Screen>
-      <ScreenHeader title={`السؤال ${index + 1} من ${qs.length}`} subtitle={set.title} back />
+      <ScreenHeader title={`السؤال ${index + 1} من ${qs.length}`} subtitle={set.title} back color={set.color} />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
-        <ProgressBar value={(index + (chosen !== null ? 1 : 0)) / qs.length} />
+        <ProgressBar value={(index + (chosen !== null ? 1 : 0)) / qs.length} color={set.color} />
         <View style={{ height: Spacing.lg }} />
         <QuestionView key={qs[index].id} q={qs[index]} chosen={chosen} onChoose={(i) => setAnswers((a) => a.map((v, k) => (k === index ? i : v)))} />
         {chosen !== null && (

@@ -23,17 +23,17 @@ export const BOOKS: Book[] = [
 
 export const LEVELS: Level[] = [
   {
-    id: 'foundation', order: 1, title: 'المستوى التأسيسي', icon: 'leaf', color: '#0E5E3A',
+    id: 'foundation', order: 1, title: 'المستوى التأسيسي', icon: 'leaf', color: '#0E5E3A', tint: '#EAF5EE',
     goal: 'ضبط أصول الإيمان ومفاهيم التوحيد الأساسية بأسلوب ميسّر',
     unitIds: ['f1-usool', 'f2-qawaid', 'f3-tawheed-types', 'f4-nawaqid', 'f5-arkan'],
   },
   {
-    id: 'intermediate', order: 2, title: 'المستوى المتوسط', icon: 'book', color: '#1F6F8B',
+    id: 'intermediate', order: 2, title: 'المستوى المتوسط', icon: 'book', color: '#1F6F8B', tint: '#E7F1F6',
     goal: 'التوسع في الأدلة، وفهم الأسماء والصفات والقدر وحقيقة الإيمان',
     unitIds: ['i1-tawheed-book', 'i2-asma-sifat', 'i3-qadar', 'i4-iman', 'i5-sahaba', 'i6-bidah'],
   },
   {
-    id: 'advanced', order: 3, title: 'المستوى المتقدم', icon: 'library', color: '#7A4E2D',
+    id: 'advanced', order: 3, title: 'المستوى المتقدم', icon: 'library', color: '#7A4E2D', tint: '#F7EFE6',
     goal: 'دراسة النصوص المطوّلة والتأصيل العقدي والقدرة على الرد العلمي',
     unitIds: ['a1-sifat-uluww', 'a2-qada-qadar', 'a3-shafaa', 'a4-barzakh-akhira', 'a5-istidlal'],
   },

@@ -24,7 +24,7 @@ function Row({ icon, label, hint, onPress, color }: { icon: string; label: strin
 }
 
 export default function PracticeScreen() {
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const { mistakes } = useProgress();
   const [openUnit, setOpenUnit] = useState<string | null>(null);
 
@@ -47,7 +47,7 @@ export default function PracticeScreen() {
           const units = getUnitsOfLevel(lv.id).filter((u) => getReadyLessonsOfUnit(u.id).length > 0);
           if (!units.length) return null;
           return (
-            <Card key={lv.id}>
+            <Card key={lv.id} style={isDark ? undefined : { backgroundColor: lv.tint, borderColor: lv.color + '33' }}>
               <Row icon="layers" label={`اختبار ${lv.title}`} hint="20 سؤالاً" color={lv.color} onPress={() => openSet(`level:${lv.id}`)} />
               {units.map((u) => {
                 const lessons = getReadyLessonsOfUnit(u.id);
