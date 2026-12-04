@@ -4,7 +4,7 @@ import { ScrollView, View, Text, TouchableOpacity, Linking, StyleSheet } from 'r
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../context/ThemeContext';
 import { getLevels } from '../data';
-import { SOURCES, SOURCE_METHOD, SourceRecord, SourceUse } from '../data/bibliography';
+import { CLOSING_NOTE, SOURCES, SOURCE_METHOD, SourceRecord, SourceUse } from '../data/bibliography';
 import { Screen, ScreenHeader, Card, textStyles } from '../components/ui';
 import { BorderRadius, Spacing, rtlRow } from '../constants/theme';
 
@@ -62,6 +62,11 @@ export default function SourcesScreen() {
             ))}
           </View>
         ))}
+
+        <Card style={{ backgroundColor: colors.infoLight, borderColor: colors.info }}>
+          <Text style={[textStyles.title, { color: colors.info, marginBottom: Spacing.xs }]}>تنبيه</Text>
+          <Text style={[textStyles.body, { color: colors.text }]}>{CLOSING_NOTE}</Text>
+        </Card>
       </ScrollView>
     </Screen>
   );
