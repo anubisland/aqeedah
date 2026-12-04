@@ -12,12 +12,13 @@ import { Spacing, rtlRow } from '../../constants/theme';
 
 const openSet = (setId: string) => router.push(`/quiz/${encodeURIComponent(setId)}`);
 
-function Row({ icon, label, hint, onPress, color }: { icon: string; label: string; hint?: string; onPress: () => void; color: string }) {
+/** strong: صفوف العناوين الرئيسية (العشوائية، والأخطاء، واختبارات المستويات) بخط أثقل من صفوف الوحدات والدروس. */
+function Row({ icon, label, hint, onPress, color, strong }: { icon: string; label: string; hint?: string; onPress: () => void; color: string; strong?: boolean }) {
   const { colors } = useTheme();
   return (
     <TouchableOpacity onPress={onPress} style={[styles.row, { flexDirection: rtlRow, borderTopColor: colors.borderLight }]}>
       <Ionicons name={icon as any} size={22} color={color} />
-      <Text style={[textStyles.body, { color: colors.text, flex: 1, marginStart: Spacing.sm }]}>{label}</Text>
+      <Text style={[strong ? textStyles.title : textStyles.body, { color: strong ? color : colors.text, flex: 1, marginStart: Spacing.sm }]}>{label}</Text>
       {!!hint && <Text style={[textStyles.small, { color: colors.textLight }]}>{hint}</Text>}
     </TouchableOpacity>
   );
@@ -33,8 +34,9 @@ export default function PracticeScreen() {
       <ScreenHeader title="اختبر نفسك" subtitle="أسئلة اختيارية للتحقق من الفهم" />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
         <Card>
-          <Row icon="shuffle" label="أسئلة عشوائية من كل الدروس" hint={`${RANDOM_COUNT} أسئلة`} color={colors.primary} onPress={() => openSet('random')} />
+          <Row strong icon="shuffle" label="أسئلة عشوائية من كل الدروس" hint={`${RANDOM_COUNT} أسئلة`} color={colors.primary} onPress={() => openSet('random')} />
           <Row
+            strong
             icon="refresh-circle"
             label="مراجعة أخطائي"
             hint={`${mistakes.length} سؤال`}
@@ -48,7 +50,7 @@ export default function PracticeScreen() {
           if (!units.length) return null;
           return (
             <Card key={lv.id} style={isDark ? undefined : { backgroundColor: lv.tint, borderColor: lv.color + '33' }}>
-              <Row icon="layers" label={`اختبار ${lv.title}`} hint="20 سؤالاً" color={lv.color} onPress={() => openSet(`level:${lv.id}`)} />
+              <Row strong icon="layers" label={`اختبار ${lv.title}`} hint="20 سؤالاً" color={lv.color} onPress={() => openSet(`level:${lv.id}`)} />
               {units.map((u) => {
                 const lessons = getReadyLessonsOfUnit(u.id);
                 const expanded = openUnit === u.id;

@@ -82,7 +82,9 @@ export function PrimaryButton({ label, onPress, color, disabled }: { label: stri
 }
 
 export const textStyles = StyleSheet.create({
-  title: { fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.lg, textAlign: rtlText },
+  title: { fontFamily: Fonts.arabic.bold, fontWeight: '700', fontSize: Fonts.sizes.lg, textAlign: rtlText },
+  // عناوين الأقسام الكبرى كأسماء المستويات: أكبر وأثقل من العنوان العادي
+  heading: { fontFamily: Fonts.arabic.bold, fontWeight: '800', fontSize: Fonts.sizes.xl, lineHeight: 36, textAlign: rtlText },
   body: { fontFamily: Fonts.arabic.regular, fontSize: Fonts.sizes.md, lineHeight: 30, textAlign: rtlText },
   small: { fontFamily: Fonts.arabic.regular, fontSize: Fonts.sizes.sm, textAlign: rtlText },
   matn: { fontFamily: Fonts.arabic.amiri, fontSize: Fonts.sizes.xl, lineHeight: 44, textAlign: rtlText },

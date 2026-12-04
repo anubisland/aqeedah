@@ -20,7 +20,7 @@ export default function LevelsScreen() {
           const c = levelCompletion(lv.id, isRead);
           return (
             <Card key={lv.id} onPress={() => router.push(`/level/${lv.id}`)} style={{ borderRightWidth: 5, borderRightColor: lv.color, ...(isDark ? null : { backgroundColor: lv.tint }) }}>
-              <Text style={[textStyles.title, { color: lv.color }]}>{lv.order}. {lv.title}</Text>
+              <Text style={[textStyles.heading, { color: lv.color }]}>{lv.order}. {lv.title}</Text>
               <Text style={[textStyles.body, { color: colors.textSecondary, marginVertical: Spacing.sm }]}>{lv.goal}</Text>
               <ProgressBar value={c.ratio} color={lv.color} />
               <Text style={[textStyles.small, { color: colors.textLight, marginTop: Spacing.xs }]}>

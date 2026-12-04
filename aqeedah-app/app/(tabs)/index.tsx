@@ -44,7 +44,7 @@ export default function HomeScreen() {
             <Card key={lv.id} onPress={() => router.push(`/level/${lv.id}`)} style={isDark ? undefined : { backgroundColor: lv.tint, borderColor: lv.color + '33' }}>
               <View style={{ flexDirection: rtlRow, alignItems: 'center', marginBottom: Spacing.sm }}>
                 <Ionicons name={lv.icon as any} size={22} color={lv.color} />
-                <Text style={[textStyles.title, { color: colors.text, marginStart: Spacing.sm, flex: 1 }]}>{lv.title}</Text>
+                <Text style={[textStyles.heading, { color: lv.color, marginStart: Spacing.sm, flex: 1 }]}>{lv.title}</Text>
                 <Text style={[textStyles.small, { color: colors.textLight }]}>{c.done}/{c.total}</Text>
               </View>
               <ProgressBar value={c.ratio} color={lv.color} />
@@ -55,7 +55,7 @@ export default function HomeScreen() {
         <Card onPress={() => router.push('/practice')}>
           <View style={{ flexDirection: rtlRow, alignItems: 'center' }}>
             <Ionicons name="help-circle" size={24} color="#B7791F" />
-            <Text style={[textStyles.title, styles.flexText, { color: colors.text }]}>اختبر نفسك</Text>
+            <Text style={[textStyles.heading, styles.flexText, { color: '#B7791F' }]}>اختبر نفسك</Text>
             <Text style={[textStyles.small, { color: colors.textLight }]}>{mistakes.length ? `${mistakes.length} للمراجعة` : 'اختياري'}</Text>
           </View>
         </Card>
