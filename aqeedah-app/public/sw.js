@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aqeedah-v1.0.0';
+const CACHE_NAME = 'aqeedah-v1.1.0';
 
 const PRECACHE_ASSETS = [
   '/aqeedah/',
