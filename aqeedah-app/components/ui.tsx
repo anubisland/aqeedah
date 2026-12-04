@@ -9,8 +9,10 @@ import { Fonts, Spacing, BorderRadius, Shadows, rtlRow, rtlText } from '../const
 import IslamicPattern from './IslamicPattern';
 
 const GOLD = '#D4AF37';
+// أيقونة التطبيق تظهر في ترويسة كل الشاشات بجانب العنوان
+const APP_ICON = require('../assets/images/header-icon-256.png');
 
-export function ScreenHeader({ title, subtitle, back, color, icon }: { title: string; subtitle?: string; back?: boolean; color?: string; icon?: ImageSourcePropType }) {
+export function ScreenHeader({ title, subtitle, back, color, icon = APP_ICON }: { title: string; subtitle?: string; back?: boolean; color?: string; icon?: ImageSourcePropType }) {
   const { colors } = useTheme();
   const insets = useSafeAreaInsets();
   return (
