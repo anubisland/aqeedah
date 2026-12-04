@@ -18,6 +18,8 @@ export const BOOKS: Book[] = [
   { id: 'lumah-uthaymeen', title: 'تعليق مختصر على لمعة الاعتقاد', author: 'محمد بن صالح العثيمين', level: 'intermediate', shamelaId: 11366 },
   { id: 'tahawiyya-sharh', title: 'شرح العقيدة الطحاوية', author: 'ابن أبي العز الحنفي', level: 'advanced', shamelaId: 8352 },
   { id: 'maarij', title: 'معارج القبول بشرح سلم الوصول', author: 'حافظ الحكمي', level: 'advanced', shamelaId: 20854 },
+  { id: 'sullam', title: 'سلم الوصول إلى علم الأصول (منظومة)', author: 'حافظ الحكمي', level: 'advanced', shamelaId: 20854 },
+  { id: 'tahawiyya', title: 'العقيدة الطحاوية (المتن)', author: 'أبو جعفر الطحاوي', level: 'advanced', shamelaId: 8352 },
   { id: 'ashqar', title: 'سلسلة العقيدة في ضوء الكتاب والسنة', author: 'عمر سليمان الأشقر', level: 'advanced' },
 ];
 
@@ -54,11 +56,11 @@ export const UNITS: Unit[] = [
   { id: 'i5-sahaba', levelId: 'intermediate', order: 5, title: 'حقوق النبي ﷺ والصحابة', description: 'محبته وطاعته، وفضل الصحابة', lessonIds: ['i5-01', 'i5-02'] },
   { id: 'i6-bidah', levelId: 'intermediate', order: 6, title: 'البدعة وضوابطها', description: 'الاتباع وحدّ البدعة', lessonIds: ['i6-01'] },
   // المتقدم
-  { id: 'a1-sifat-uluww', levelId: 'advanced', order: 1, title: 'مسائل الصفات والعلو', description: 'من شرح الطحاوية ومعارج القبول', lessonIds: [] },
-  { id: 'a2-qada-qadar', levelId: 'advanced', order: 2, title: 'مسائل القضاء والقدر', description: 'تفصيل وردود', lessonIds: [] },
-  { id: 'a3-shafaa', levelId: 'advanced', order: 3, title: 'الشفاعة', description: 'أنواعها وشروطها', lessonIds: [] },
-  { id: 'a4-barzakh-akhira', levelId: 'advanced', order: 4, title: 'البرزخ واليوم الآخر', description: 'من سلسلة الأشقر وشرح الطحاوية', lessonIds: [] },
-  { id: 'a5-istidlal', levelId: 'advanced', order: 5, title: 'مناهج الاستدلال', description: 'مصادر التلقي عند أهل السنة', lessonIds: [] },
+  { id: 'a1-sifat-uluww', levelId: 'advanced', order: 1, title: 'مسائل الصفات والعلو', description: 'من شرح الطحاوية ومعارج القبول', lessonIds: ['a1-01', 'a1-02', 'a1-03'] },
+  { id: 'a2-qada-qadar', levelId: 'advanced', order: 2, title: 'مسائل القضاء والقدر', description: 'تفصيل وردود', lessonIds: ['a2-01'] },
+  { id: 'a3-shafaa', levelId: 'advanced', order: 3, title: 'الشفاعة', description: 'أنواعها وشروطها', lessonIds: ['a3-01'] },
+  { id: 'a4-barzakh-akhira', levelId: 'advanced', order: 4, title: 'البرزخ واليوم الآخر', description: 'من سلسلة الأشقر وشرح الطحاوية', lessonIds: ['a4-01', 'a4-02'] },
+  { id: 'a5-istidlal', levelId: 'advanced', order: 5, title: 'مناهج الاستدلال', description: 'مصادر التلقي عند أهل السنة', lessonIds: ['a5-01'] },
 ];
 
 

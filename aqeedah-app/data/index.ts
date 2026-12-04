@@ -104,8 +104,17 @@ import i1_64 from './lessons/i1-64.json';
 import i1_65 from './lessons/i1-65.json';
 import i1_66 from './lessons/i1-66.json';
 
+import a1_01 from './lessons/a1-01.json';
+import a1_02 from './lessons/a1-02.json';
+import a1_03 from './lessons/a1-03.json';
+import a2_01 from './lessons/a2-01.json';
+import a3_01 from './lessons/a3-01.json';
+import a4_01 from './lessons/a4-01.json';
+import a4_02 from './lessons/a4-02.json';
+import a5_01 from './lessons/a5-01.json';
+
 // أضف كل درس جديد هنا بعد إنشاء ملفه
-const LESSONS = [f1_01, f1_02, f1_03, f1_04, f1_05, f1_06, f1_07, f2_01, f2_02, f3_01, f3_02, f3_03, f3_04, f4_01, f4_02, f5_01, f5_02, f5_03, f5_04, f5_05, f5_06, i1_00, i1_01, i1_02, i1_03, i1_04, i1_05, i1_06, i1_07, i1_08, i1_09, i1_10, i1_11, i1_12, i1_13, i1_14, i1_15, i1_16, i1_17, i1_18, i1_19, i1_20, i1_21, i1_22, i1_23, i1_24, i1_25, i1_26, i1_27, i1_28, i1_29, i1_30, i1_31, i1_32, i1_33, i1_34, i1_35, i1_36, i1_37, i1_38, i1_39, i1_40, i1_41, i1_42, i1_43, i1_44, i1_45, i1_46, i1_47, i1_48, i1_49, i1_50, i1_51, i1_52, i1_53, i1_54, i1_55, i1_56, i1_57, i1_58, i1_59, i1_60, i1_61, i1_62, i1_63, i1_64, i1_65, i1_66, i2_01, i2_02, i2_03, i2_04, i3_01, i4_01, i5_01, i5_02, i6_01] as unknown as Lesson[];
+const LESSONS = [f1_01, f1_02, f1_03, f1_04, f1_05, f1_06, f1_07, f2_01, f2_02, f3_01, f3_02, f3_03, f3_04, f4_01, f4_02, f5_01, f5_02, f5_03, f5_04, f5_05, f5_06, i1_00, i1_01, i1_02, i1_03, i1_04, i1_05, i1_06, i1_07, i1_08, i1_09, i1_10, i1_11, i1_12, i1_13, i1_14, i1_15, i1_16, i1_17, i1_18, i1_19, i1_20, i1_21, i1_22, i1_23, i1_24, i1_25, i1_26, i1_27, i1_28, i1_29, i1_30, i1_31, i1_32, i1_33, i1_34, i1_35, i1_36, i1_37, i1_38, i1_39, i1_40, i1_41, i1_42, i1_43, i1_44, i1_45, i1_46, i1_47, i1_48, i1_49, i1_50, i1_51, i1_52, i1_53, i1_54, i1_55, i1_56, i1_57, i1_58, i1_59, i1_60, i1_61, i1_62, i1_63, i1_64, i1_65, i1_66, i2_01, i2_02, i2_03, i2_04, i3_01, i4_01, i5_01, i5_02, i6_01, a1_01, a1_02, a1_03, a2_01, a3_01, a4_01, a4_02, a5_01] as unknown as Lesson[];
 
 const lessonMap = new Map(LESSONS.map((l) => [l.id, l]));
 const evidenceMap = new Map((evidenceData as Evidence[]).map((e) => [e.id, e]));
