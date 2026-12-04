@@ -32,7 +32,7 @@ export default function HomeScreen() {
             <>
               <Text style={[textStyles.title, { color: colors.text, marginVertical: Spacing.sm }]}>{next.title}</Text>
               <Text style={[textStyles.small, { color: colors.textLight }]}>{getUnit(next.unitId)?.title} · {next.estimatedMinutes} دقائق</Text>
-              <PrimaryButton label="ابدأ الدرس" onPress={() => router.push(`/lesson/${next.id}`)} />
+              <PrimaryButton label="اقرأ" onPress={() => router.push(`/lesson/${next.id}`)} />
             </>
           )}
         </Card>
