@@ -37,7 +37,7 @@ export const LEVELS: Level[] = [
   {
     id: 'advanced', order: 3, title: 'المستوى المتقدم', icon: 'library', color: '#7A4E2D', tint: '#F7EFE6',
     goal: 'دراسة النصوص المطوّلة والتأصيل العقدي والقدرة على الرد العلمي',
-    unitIds: ['a1-sifat-uluww', 'a2-qada-qadar', 'a3-shafaa', 'a4-barzakh-akhira', 'a5-istidlal'],
+    unitIds: ['a1-sifat-uluww', 'a2-qada-qadar', 'a3-shafaa', 'a4-barzakh-akhira', 'a5-istidlal', 'a6-malaika', 'a7-rusul', 'a8-ashrat'],
   },
 ];
 
@@ -57,10 +57,13 @@ export const UNITS: Unit[] = [
   { id: 'i6-bidah', levelId: 'intermediate', order: 6, title: 'البدعة وضوابطها', description: 'الاتباع وحدّ البدعة', lessonIds: ['i6-01'] },
   // المتقدم
   { id: 'a1-sifat-uluww', levelId: 'advanced', order: 1, title: 'مسائل الصفات والعلو', description: 'من شرح الطحاوية ومعارج القبول', lessonIds: ['a1-01', 'a1-02', 'a1-03'] },
-  { id: 'a2-qada-qadar', levelId: 'advanced', order: 2, title: 'مسائل القضاء والقدر', description: 'تفصيل وردود', lessonIds: ['a2-01'] },
+  { id: 'a2-qada-qadar', levelId: 'advanced', order: 2, title: 'مسائل القضاء والقدر', description: 'تفصيل وردود', lessonIds: ['a2-01', 'a2-02'] },
   { id: 'a3-shafaa', levelId: 'advanced', order: 3, title: 'الشفاعة', description: 'أنواعها وشروطها', lessonIds: ['a3-01'] },
-  { id: 'a4-barzakh-akhira', levelId: 'advanced', order: 4, title: 'البرزخ واليوم الآخر', description: 'من سلسلة الأشقر وشرح الطحاوية', lessonIds: ['a4-01', 'a4-02'] },
+  { id: 'a4-barzakh-akhira', levelId: 'advanced', order: 4, title: 'البرزخ واليوم الآخر', description: 'من سلسلة الأشقر وشرح الطحاوية', lessonIds: ['a4-01', 'a4-02', 'a4-03', 'a4-04'] },
   { id: 'a5-istidlal', levelId: 'advanced', order: 5, title: 'مناهج الاستدلال', description: 'مصادر التلقي عند أهل السنة', lessonIds: ['a5-01'] },
+  { id: 'a6-malaika', levelId: 'advanced', order: 6, title: 'عالم الملائكة', description: 'من سلسلة العقيدة للأشقر', lessonIds: ['a6-01', 'a6-02'] },
+  { id: 'a7-rusul', levelId: 'advanced', order: 7, title: 'الرسل والرسالات', description: 'من سلسلة العقيدة للأشقر', lessonIds: ['a7-01'] },
+  { id: 'a8-ashrat', levelId: 'advanced', order: 8, title: 'أشراط الساعة', description: 'من القيامة الصغرى للأشقر', lessonIds: ['a8-01', 'a8-02'] },
 ];
 
 
