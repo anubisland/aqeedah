@@ -29,7 +29,7 @@ export type LessonBlock =
   | { type: 'definition'; term: string; lughawi?: string; istilahi: string }
   | { type: 'evidence'; evidenceId: string; note?: string }
   | { type: 'note'; kind: 'tanbih' | 'faida' | 'shubha'; text: string }
-  | { type: 'summary'; points: string[] };
+  | { type: 'summary'; points: string[]; title?: string }; // title مثل «مسائل الباب» حين تكون من كلام المصنف
 
 export type Question =
   | { id: string; type: 'mcq'; prompt: string; options: string[]; answer: number; explanation?: string; evidenceId?: string; source?: SourceRef }
@@ -55,6 +55,7 @@ export interface Unit {
   title: string;
   description: string;
   lessonIds: string[]; // الدروس المخطّطة (قد لا يكون محتواها جاهزاً بعد)
+  plannedTitles?: Record<string, string>; // عناوين الدروس التي لم تُكتب بعد
 }
 
 export interface Level {

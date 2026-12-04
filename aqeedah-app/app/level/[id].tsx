@@ -40,7 +40,7 @@ export default function LevelScreen() {
                 >
                   <Ionicons name={icon as any} size={22} color={tint} />
                   <Text style={[textStyles.body, { color: open ? colors.text : colors.textLight, flex: 1, marginStart: Spacing.sm }]}>
-                    {lesson ? lesson.title : `الدرس ${i + 1} — قيد الإعداد`}
+                    {lesson ? lesson.title : `${unit.plannedTitles?.[lid] ?? `الدرس ${i + 1}`} — قيد الإعداد`}
                   </Text>
                 </TouchableOpacity>
               );

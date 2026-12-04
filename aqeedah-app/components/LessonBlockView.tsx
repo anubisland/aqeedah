@@ -70,7 +70,7 @@ export function LessonBlockView({ block, large, accent, tint }: { block: LessonB
     case 'summary':
       return (
         <View style={[styles.box, { backgroundColor: soft, borderColor: main }]}>
-          <Text style={[styles.tag, { color: main }]}>خلاصة الدرس</Text>
+          <Text style={[styles.tag, { color: main }]}>{block.title ?? 'خلاصة الدرس'}</Text>
           {block.points.map((p, i) => (
             <Text key={i} style={[textStyles.body, big?.body, { color: colors.text }]}>• {p}</Text>
           ))}
