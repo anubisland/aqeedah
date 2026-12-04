@@ -5,15 +5,18 @@ import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { useProgress } from '../../context/ProgressContext';
-import { getLevels, getUnit } from '../../data';
-import { levelCompletion, nextLessonToRead } from '../../services/levelProgress';
+import { getAllReadyLessonsInOrder, getLesson, getLevelOfLesson, getLevels, getUnit } from '../../data';
+import { levelCompletion } from '../../services/levelProgress';
 import { Screen, ScreenHeader, Card, ProgressBar, PrimaryButton, textStyles } from '../../components/ui';
 import { Spacing, rtlRow } from '../../constants/theme';
 
 export default function HomeScreen() {
   const { colors, isDark } = useTheme();
-  const { isRead, mistakes, storageError } = useProgress();
-  const next = nextLessonToRead(isRead);
+  const { isRead, mistakes, storageError, lastLessonId } = useProgress();
+  // آخر درس فُتح، وإلا فأول درس في المستوى التأسيسي
+  const last = lastLessonId ? getLesson(lastLessonId) : undefined;
+  const next = last ?? getAllReadyLessonsInOrder()[0];
+  const nextLevel = next ? getLevelOfLesson(next.id) : undefined;
 
   return (
     <Screen>
@@ -25,12 +28,12 @@ export default function HomeScreen() {
           </Card>
         )}
         <Card>
-          <Text style={[textStyles.small, { color: colors.textLight }]}>{next ? 'تابع القراءة' : 'قرأت الدروس المتاحة كلها'}</Text>
+          <Text style={[textStyles.small, { color: colors.textLight }]}>{last ? 'أكمل من حيث توقفت' : 'ابدأ القراءة'}</Text>
           {next && (
             <>
               <Text style={[textStyles.title, { color: colors.text, marginVertical: Spacing.sm }]}>{next.title}</Text>
-              <Text style={[textStyles.small, { color: colors.textLight }]}>{getUnit(next.unitId)?.title} · {next.estimatedMinutes} دقائق</Text>
-              <PrimaryButton label="اقرأ" onPress={() => router.push(`/lesson/${next.id}`)} />
+              <Text style={[textStyles.small, { color: colors.textLight }]}>{nextLevel?.title} · {getUnit(next.unitId)?.title} · مدة الإلقاء نحو {next.estimatedMinutes * 2} دقيقة</Text>
+              <PrimaryButton label={last ? 'أكمل' : 'ابدأ'} color={nextLevel?.color} onPress={() => router.push(`/lesson/${next.id}`)} />
             </>
           )}
         </Card>
