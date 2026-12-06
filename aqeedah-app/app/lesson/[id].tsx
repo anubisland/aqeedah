@@ -6,6 +6,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { activateKeepAwakeAsync, deactivateKeepAwake } from 'expo-keep-awake';
 import { useTheme } from '../../context/ThemeContext';
 import { useProgress } from '../../context/ProgressContext';
+import { useAudio } from '../../context/AudioContext';
 import { getBook, getLesson, getLevelOfLesson, getNextLesson, getUnit } from '../../data';
 import { LessonBlockView } from '../../components/LessonBlockView';
 import { Screen, ScreenHeader, Card, PrimaryButton, textStyles } from '../../components/ui';
@@ -31,6 +32,7 @@ export default function LessonScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const { colors, isDark } = useTheme();
   const { setLastLesson, isRead, setRead } = useProgress();
+  const { currentLessonId, isPlaying, playLesson, togglePlayPause, offlineSupported, downloadedIds, downloading, downloadBatch } = useAudio();
   const [presenting, setPresenting] = useState(false);
   const lesson = getLesson(id);
 
@@ -44,16 +46,52 @@ export default function LessonScreen() {
   const tint = !isDark && level ? level.tint : undefined;
   const read = isRead(lesson.id);
   const next = getNextLesson(lesson.id);
+  const isThisLesson = currentLessonId === lesson.id;
+  const isThisPlaying = isThisLesson && isPlaying;
+  const isDownloaded = downloadedIds.has(lesson.id);
+
+  const onListenPress = () => {
+    if (isThisLesson) {
+      togglePlayPause();
+    } else {
+      playLesson(lesson.id);
+    }
+  };
 
   return (
     <Screen>
       {presenting && <KeepAwake />}
       <ScreenHeader title={lesson.title} subtitle={`${level?.title ?? ''} · ${getUnit(lesson.unitId)?.title ?? ''}`} back color={accent} />
       <ScrollView contentContainerStyle={{ padding: Spacing.lg, paddingBottom: Spacing.huge }}>
-        <View style={[styles.toolbar, { flexDirection: rtlRow }]}>
+        <View style={[styles.toolbar, { flexDirection: rtlRow, flexWrap: 'wrap', gap: Spacing.xs }]}>
           <Text style={[textStyles.small, { color: colors.textLight, flex: 1 }]}>
             ⏱ مدة الإلقاء نحو {lesson.estimatedMinutes * 2} دقيقة
           </Text>
+          <TouchableOpacity
+            accessibilityRole="button"
+            onPress={onListenPress}
+            style={[styles.chip, { flexDirection: rtlRow, backgroundColor: isThisPlaying ? accent : colors.surface, borderColor: accent }]}
+          >
+            <Ionicons name={isThisPlaying ? 'pause' : 'headset'} size={16} color={isThisPlaying ? '#FFF' : accent} />
+            <Text style={[textStyles.small, { color: isThisPlaying ? '#FFF' : accent, marginStart: Spacing.xs }]}>
+              {isThisPlaying ? 'إيقاف مؤقت' : 'استمع للدرس'}
+            </Text>
+          </TouchableOpacity>
+          {offlineSupported && !isDownloaded && (
+            <TouchableOpacity
+              accessibilityRole="button"
+              disabled={!!downloading}
+              onPress={() => downloadBatch([lesson.id], lesson.title)}
+              style={[styles.chip, { flexDirection: rtlRow, backgroundColor: colors.surface, borderColor: colors.border, opacity: downloading ? 0.5 : 1 }]}
+            >
+              <Ionicons name="cloud-download-outline" size={16} color={colors.textSecondary} />
+            </TouchableOpacity>
+          )}
+          {offlineSupported && isDownloaded && (
+            <View style={[styles.chip, { flexDirection: rtlRow, backgroundColor: colors.surfaceVariant, borderColor: colors.success }]}>
+              <Ionicons name="checkmark-done" size={15} color={colors.success} />
+            </View>
+          )}
           <TouchableOpacity
             accessibilityRole="switch"
             accessibilityState={{ checked: presenting }}

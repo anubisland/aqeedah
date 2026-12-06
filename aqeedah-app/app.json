@@ -2,7 +2,7 @@
   "expo": {
     "name": "دروس في العقيدة والتوحيد",
     "slug": "aqeedah",
-    "version": "1.6.6",
+    "version": "1.7.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "aqeedah",
@@ -14,10 +14,15 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anubisland.aqeedah"
+      "bundleIdentifier": "com.anubisland.aqeedah",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      }
     },
     "android": {
-      "versionCode": 15,
+      "versionCode": 16,
       "supportsRtl": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
@@ -25,7 +30,8 @@
       },
       "package": "com.anubisland.aqeedah",
       "permissions": [
-        "INTERNET"
+        "INTERNET",
+        "WAKE_LOCK"
       ]
     },
     "web": {

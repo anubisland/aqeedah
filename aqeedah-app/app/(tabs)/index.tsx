@@ -1,22 +1,25 @@
 // الرئيسية: تابع التعلّم + إنجاز كل مستوى + المراجعة
 import React from 'react';
-import { ScrollView, View, Text, StyleSheet } from 'react-native';
+import { ScrollView, View, Text, StyleSheet, TouchableOpacity } from 'react-native';
 import { router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { useTheme } from '../../context/ThemeContext';
 import { useProgress } from '../../context/ProgressContext';
+import { useAudio } from '../../context/AudioContext';
 import { getAllReadyLessonsInOrder, getLesson, getLevelOfLesson, getLevels, getUnit } from '../../data';
 import { levelCompletion } from '../../services/levelProgress';
 import { Screen, ScreenHeader, Card, ProgressBar, PrimaryButton, textStyles } from '../../components/ui';
-import { Spacing, rtlRow } from '../../constants/theme';
+import { BorderRadius, Spacing, rtlRow } from '../../constants/theme';
 
 export default function HomeScreen() {
   const { colors, isDark } = useTheme();
   const { isRead, mistakes, storageError, lastLessonId } = useProgress();
+  const { lastAudio, resumeLastAudio, playLesson } = useAudio();
   // آخر درس فُتح، وإلا فأول درس في المستوى التأسيسي
   const last = lastLessonId ? getLesson(lastLessonId) : undefined;
   const next = last ?? getAllReadyLessonsInOrder()[0];
   const nextLevel = next ? getLevelOfLesson(next.id) : undefined;
+  const lastAudioLesson = lastAudio ? getLesson(lastAudio.lessonId) : undefined;
 
   return (
     <Screen>
@@ -34,6 +37,15 @@ export default function HomeScreen() {
               <Text style={[textStyles.title, { color: colors.text, marginVertical: Spacing.sm }]}>{next.title}</Text>
               <Text style={[textStyles.small, { color: colors.textLight }]}>{nextLevel?.title} · {getUnit(next.unitId)?.title} · مدة الإلقاء نحو {next.estimatedMinutes * 2} دقيقة</Text>
               <PrimaryButton label={last ? 'أكمل' : 'ابدأ'} color={nextLevel?.color} onPress={() => router.push(`/lesson/${next.id}`)} />
+              <TouchableOpacity
+                onPress={() => (lastAudioLesson ? resumeLastAudio() : playLesson(next.id))}
+                style={[styles.listenBtn, { flexDirection: rtlRow, borderColor: nextLevel?.color ?? colors.primary }]}
+              >
+                <Ionicons name="headset" size={18} color={nextLevel?.color ?? colors.primary} />
+                <Text style={[textStyles.small, { color: nextLevel?.color ?? colors.primary, marginStart: Spacing.xs, fontWeight: '700' }]} numberOfLines={1}>
+                  {lastAudioLesson ? `أكمل الاستماع: ${lastAudioLesson.title}` : 'استمع للدرس'}
+                </Text>
+              </TouchableOpacity>
             </>
           )}
         </Card>
@@ -64,4 +76,15 @@ export default function HomeScreen() {
   );
 }
 
-const styles = StyleSheet.create({ flexText: { flex: 1, marginStart: Spacing.sm } });
+const styles = StyleSheet.create({
+  flexText: { flex: 1, marginStart: Spacing.sm },
+  listenBtn: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    borderWidth: 1.5,
+    borderRadius: BorderRadius.md,
+    paddingVertical: Spacing.sm,
+    paddingHorizontal: Spacing.md,
+    marginTop: Spacing.xs,
+  },
+});

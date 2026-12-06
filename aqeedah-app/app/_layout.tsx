@@ -10,6 +10,8 @@ import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
 import { ThemeProvider, useTheme } from '../context/ThemeContext';
 import { ProgressProvider } from '../context/ProgressContext';
+import { AudioProvider } from '../context/AudioContext';
+import { MiniPlayer } from '../components/MiniPlayer';
 
 const BASE = '/aqeedah';
 const PRIMARY = '#0E5E3A';
@@ -106,13 +108,20 @@ export default function RootLayout() {
       <ThemeProvider key={`font-scale-${fontScale}`}>
         <AppStatusBar />
         <ProgressProvider>
-          <Stack screenOptions={{ headerShown: false }}>
-            <Stack.Screen name="(tabs)" />
-            <Stack.Screen name="level/[id]" />
-            <Stack.Screen name="lesson/[id]" />
-            <Stack.Screen name="quiz/[id]" />
-            <Stack.Screen name="sources" />
-          </Stack>
+          <AudioProvider>
+            <View style={{ flex: 1 }}>
+              <View style={{ flex: 1 }}>
+                <Stack screenOptions={{ headerShown: false }}>
+                  <Stack.Screen name="(tabs)" />
+                  <Stack.Screen name="level/[id]" />
+                  <Stack.Screen name="lesson/[id]" />
+                  <Stack.Screen name="quiz/[id]" />
+                  <Stack.Screen name="sources" />
+                </Stack>
+              </View>
+              <MiniPlayer />
+            </View>
+          </AudioProvider>
         </ProgressProvider>
       </ThemeProvider>
     </>
