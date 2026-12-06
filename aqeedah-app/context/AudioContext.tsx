@@ -21,7 +21,7 @@ import {
 } from '../services/audioStorage';
 
 const LAST_AUDIO_KEY = 'aqeedah_last_audio_v1';
-const RATES = [1, 1.25, 1.5, 0.75] as const;
+const RATES = [0.75, 0.85, 1, 1.15, 1.25, 1.5] as const;
 
 export interface LastAudioState {
   lessonId: string;
@@ -61,6 +61,11 @@ interface AudioContextValue {
   seekBy: (deltaMs: number) => Promise<void>;
   seekTo: (ms: number) => Promise<void>;
   cycleRate: () => Promise<void>;
+  increaseRate: () => Promise<void>;
+  decreaseRate: () => Promise<void>;
+  resetRate: () => Promise<void>;
+  canIncreaseRate: boolean;
+  canDecreaseRate: boolean;
   toggleAutoAdvance: () => void;
   stop: () => Promise<void>;
   downloadBatch: (lessonIds: string[], label: string) => Promise<void>;
@@ -342,15 +347,41 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     setPositionMs(target);
   }, []);
 
-  const cycleRate = useCallback(async () => {
-    const idx = RATES.indexOf(rateRef.current as (typeof RATES)[number]);
-    const nextRate = RATES[(idx + 1) % RATES.length];
+  const applyRate = useCallback(async (nextRate: number) => {
     setRate(nextRate);
     rateRef.current = nextRate;
     if (soundRef.current) {
       await soundRef.current.setRateAsync(nextRate, true).catch(() => {});
     }
   }, []);
+
+  const cycleRate = useCallback(async () => {
+    const idx = RATES.indexOf(rateRef.current as (typeof RATES)[number]);
+    const nextRate = RATES[(idx + 1) % RATES.length];
+    await applyRate(nextRate);
+  }, [applyRate]);
+
+  const increaseRate = useCallback(async () => {
+    const idx = RATES.indexOf(rateRef.current as (typeof RATES)[number]);
+    if (idx >= 0 && idx < RATES.length - 1) {
+      await applyRate(RATES[idx + 1]);
+    }
+  }, [applyRate]);
+
+  const decreaseRate = useCallback(async () => {
+    const idx = RATES.indexOf(rateRef.current as (typeof RATES)[number]);
+    if (idx > 0) {
+      await applyRate(RATES[idx - 1]);
+    }
+  }, [applyRate]);
+
+  const resetRate = useCallback(async () => {
+    await applyRate(1);
+  }, [applyRate]);
+
+  const rateIdx = RATES.indexOf(rate as (typeof RATES)[number]);
+  const canIncreaseRate = rateIdx >= 0 && rateIdx < RATES.length - 1;
+  const canDecreaseRate = rateIdx > 0;
 
   const toggleAutoAdvance = useCallback(() => {
     setAutoAdvance((v) => !v);
@@ -458,6 +489,11 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
         seekBy,
         seekTo,
         cycleRate,
+        increaseRate,
+        decreaseRate,
+        resetRate,
+        canIncreaseRate,
+        canDecreaseRate,
         toggleAutoAdvance,
         stop,
         downloadBatch,

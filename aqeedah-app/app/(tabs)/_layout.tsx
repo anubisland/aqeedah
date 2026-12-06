@@ -5,6 +5,7 @@ import { Platform, View, Text, StyleSheet, TouchableOpacity, I18nManager } from 
 import { useTheme } from '../../context/ThemeContext';
 import { Fonts, rtlRow } from '../../constants/theme';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
+import { MiniPlayer } from '../../components/MiniPlayer';
 
 const TAB_CONFIG: { [key: string]: { title: string; icon: keyof typeof Ionicons.glyphMap; activeColor: string } } = {
   index: { title: 'الرئيسية', icon: 'home', activeColor: '#0E5E3A' },
@@ -20,16 +21,18 @@ function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { colors } = useTheme();
 
   return (
-    <View
-      style={[
-        styles.tabBarContainer,
-        {
-          backgroundColor: TAB_BAR_GREEN,
-          borderTopColor: '#D4AF37',
-          flexDirection: rtlRow,
-        },
-      ]}
-    >
+    <View>
+      <MiniPlayer aboveTabBar />
+      <View
+        style={[
+          styles.tabBarContainer,
+          {
+            backgroundColor: TAB_BAR_GREEN,
+            borderTopColor: '#D4AF37',
+            flexDirection: rtlRow,
+          },
+        ]}
+      >
       {state.routes.map((route, index) => {
         const isFocused = state.index === index;
         const conf = TAB_CONFIG[route.name] || {
@@ -80,7 +83,7 @@ function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
             >
               <Ionicons
                 name={conf.icon}
-                size={23}
+                size={20}
                 color={isFocused ? activeColor : inactiveColor}
               />
             </View>
@@ -91,7 +94,7 @@ function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
                 {
                   color: isFocused ? activeColor : inactiveColor,
                   fontWeight: isFocused ? '900' : '600',
-                  fontSize: isFocused ? 13 : 12,
+                  fontSize: isFocused ? 12 : 11,
                 },
               ]}
             >
@@ -103,6 +106,7 @@ function CustomTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
           </TouchableOpacity>
         );
       })}
+      </View>
     </View>
   );
 }
@@ -120,9 +124,9 @@ export default function TabLayout() {
 
 const styles = StyleSheet.create({
   tabBarContainer: {
-    height: Platform.OS === 'ios' ? 88 : 74,
-    paddingBottom: Platform.OS === 'ios' ? 26 : 8,
-    paddingTop: 6,
+    height: Platform.OS === 'ios' ? 74 : 58,
+    paddingBottom: Platform.OS === 'ios' ? 20 : 4,
+    paddingTop: 4,
     borderTopWidth: 1,
     elevation: 12,
     shadowColor: '#000',
@@ -136,25 +140,25 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    paddingVertical: 2,
+    paddingVertical: 1,
     height: '100%',
     position: 'relative',
   },
   iconContainer: {
-    width: 44,
-    height: 32,
-    borderRadius: 16,
+    width: 38,
+    height: 25,
+    borderRadius: 13,
     justifyContent: 'center',
     alignItems: 'center',
   },
   tabLabel: {
-    marginTop: 2,
+    marginTop: 1,
     textAlign: 'center',
   },
   activeIndicator: {
-    width: 20,
-    height: 3,
+    width: 18,
+    height: 2.5,
     borderRadius: 2,
-    marginTop: 2,
+    marginTop: 1,
   },
 });

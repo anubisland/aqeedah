@@ -1,7 +1,7 @@
 // Must stay first: wraps StyleSheet.create before any screen styles are created.
 import { loadFontScale, useFontScale } from '../services/fontScale';
 import React, { useEffect, useState } from 'react';
-import { Stack } from 'expo-router';
+import { Stack, useSegments } from 'expo-router';
 import Head from 'expo-router/head';
 import { I18nManager, View, ActivityIndicator, Platform } from 'react-native';
 import { useFonts } from 'expo-font';
@@ -55,6 +55,13 @@ function useServiceWorker() {
 function AppStatusBar() {
   const { isDark } = useTheme();
   return <StatusBar style={isDark ? 'light' : 'dark'} backgroundColor={isDark ? '#000000' : '#FFFFFF'} translucent={false} />;
+}
+
+/** يعرض المشغّل أسفل الشاشة فقط خارج التبويبات، أما داخل التبويبات فيظهر فوق القائمة السفلية. */
+function RootMiniPlayer() {
+  const segments = useSegments();
+  if (segments[0] === '(tabs)') return null;
+  return <MiniPlayer />;
 }
 
 export default function RootLayout() {
@@ -119,7 +126,7 @@ export default function RootLayout() {
                   <Stack.Screen name="sources" />
                 </Stack>
               </View>
-              <MiniPlayer />
+              <RootMiniPlayer />
             </View>
           </AudioProvider>
         </ProgressProvider>
