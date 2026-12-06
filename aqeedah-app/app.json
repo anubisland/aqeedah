@@ -14,7 +14,12 @@
     },
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.anubisland.aqeedah"
+      "bundleIdentifier": "com.anubisland.aqeedah",
+      "infoPlist": {
+        "UIBackgroundModes": [
+          "audio"
+        ]
+      }
     },
     "android": {
       "versionCode": 15,
@@ -25,7 +30,8 @@
       },
       "package": "com.anubisland.aqeedah",
       "permissions": [
-        "INTERNET"
+        "INTERNET",
+        "WAKE_LOCK"
       ]
     },
     "web": {

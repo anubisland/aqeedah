@@ -4,6 +4,8 @@ import { ScrollView, View, Text, Switch, TouchableOpacity, Alert, Platform } fro
 import { router } from 'expo-router';
 import { useTheme } from '../../context/ThemeContext';
 import { useProgress } from '../../context/ProgressContext';
+import { useAudio } from '../../context/AudioContext';
+import { getAllReadyLessonsInOrder } from '../../data';
 import { FONT_SCALES, setFontScale, useFontScale } from '../../services/fontScale';
 import { Screen, ScreenHeader, Card, PrimaryButton, textStyles } from '../../components/ui';
 import { BorderRadius, Spacing, rtlRow } from '../../constants/theme';
@@ -13,7 +15,10 @@ const APP_VERSION = '1.6.6';
 export default function MoreScreen() {
   const { colors, isDark, toggleTheme } = useTheme();
   const { resetProgress } = useProgress();
+  const { offlineSupported, downloadedIds, downloadedBytes, downloading, downloadBatch, cancelDownload, clearDownloads } = useAudio();
   const scale = useFontScale();
+  const allLessonIds = getAllReadyLessonsInOrder().map((l) => l.id);
+  const downloadedMb = (downloadedBytes / 1e6).toFixed(1);
 
   const confirmReset = () => {
     const msg = 'سيُحذف تقدّمك ونتائج اختباراتك من هذا الجهاز. هل أنت متأكد؟';
@@ -51,6 +56,40 @@ export default function MoreScreen() {
             ))}
           </View>
         </Card>
+        {offlineSupported && (
+          <Card>
+            <Text style={[textStyles.title, { color: colors.text, marginBottom: Spacing.xs }]}>
+              الاستماع بدون إنترنت
+            </Text>
+            <Text style={[textStyles.small, { color: colors.textLight, marginBottom: Spacing.sm }]}>
+              المحفوظ على جهازك: {downloadedIds.size} من {allLessonIds.length} درساً ({downloadedMb} ميجا)
+            </Text>
+            {downloading ? (
+              <PrimaryButton
+                label={`إيقاف التنزيل (${downloading.done}/${downloading.total})`}
+                color={colors.warning}
+                onPress={cancelDownload}
+              />
+            ) : downloadedIds.size < allLessonIds.length ? (
+              <PrimaryButton
+                label={`تنزيل كل الدروس (${allLessonIds.length - downloadedIds.size} متبقٍ)`}
+                color={colors.primary}
+                onPress={() => downloadBatch(allLessonIds, 'المنهج كاملاً')}
+              />
+            ) : (
+              <Text style={[textStyles.small, { color: colors.success, marginBottom: Spacing.sm }]}>
+                ✓ كل الدروس محفوظة للاستماع بدون إنترنت
+              </Text>
+            )}
+            {downloadedIds.size > 0 && !downloading && (
+              <TouchableOpacity onPress={clearDownloads} style={{ paddingVertical: Spacing.xs }}>
+                <Text style={[textStyles.small, { color: colors.error, textAlign: 'center' }]}>
+                  حذف الصوتيات المحفوظة لتوفير المساحة
+                </Text>
+              </TouchableOpacity>
+            )}
+          </Card>
+        )}
         <Card onPress={() => router.push('/sources')}>
           <Text style={[textStyles.title, { color: colors.text }]}>المصادر وتوثيقها</Text>
           <Text style={[textStyles.small, { color: colors.textLight }]}>الكتب التي أُخذ منها التطبيق، وطريقة النقل من كل كتاب</Text>
