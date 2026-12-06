@@ -38,7 +38,7 @@ export function MiniPlayer({ aboveTabBar = false }: { aboveTabBar?: boolean }) {
     canDecreaseRate,
     stop,
   } = useAudio();
-  const { colors } = useTheme();
+  const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
   const [showSpeed, setShowSpeed] = useState(false);
 
@@ -52,18 +52,21 @@ export function MiniPlayer({ aboveTabBar = false }: { aboveTabBar?: boolean }) {
   const hasNext = queueIndex >= 0 && queueIndex < queue.length - 1;
   const bottomPad = aboveTabBar || Platform.OS === 'web' ? 3 : Math.max(4, insets.bottom);
 
+  const barBg = isDark ? colors.secondaryLight : '#F5ECD7';
+  const topBorder = colors.gold;
+
   return (
     <View
       style={[
         styles.container,
         {
-          backgroundColor: colors.surface,
-          borderTopColor: accent,
+          backgroundColor: barBg,
+          borderTopColor: topBorder,
           paddingBottom: bottomPad,
         },
       ]}
     >
-      <View style={[styles.progressTrack, { backgroundColor: colors.borderLight }]}>
+      <View style={[styles.progressTrack, { backgroundColor: isDark ? 'rgba(212,175,55,0.2)' : 'rgba(14,94,58,0.14)' }]}>
         <View style={[styles.progressFill, { width: `${ratio * 100}%`, backgroundColor: accent }]} />
       </View>
 
@@ -169,13 +172,13 @@ export function MiniPlayer({ aboveTabBar = false }: { aboveTabBar?: boolean }) {
 
         <TouchableOpacity
           onPress={() => setShowSpeed((v) => !v)}
-          style={[
-            styles.ratePill,
-            {
-              backgroundColor: showSpeed ? accent : colors.surfaceVariant,
-              borderColor: showSpeed ? accent : colors.border,
-            },
-          ]}
+            style={[
+              styles.ratePill,
+              {
+                backgroundColor: showSpeed ? accent : colors.surface,
+                borderColor: showSpeed ? accent : colors.gold,
+              },
+            ]}
           accessibilityLabel="التحكم في سرعة الصوت"
         >
           <Text style={[styles.rateText, { color: showSpeed ? '#FFF' : accent }]}>{rate}×</Text>
