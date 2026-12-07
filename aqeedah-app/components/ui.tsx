@@ -106,9 +106,9 @@ export const textStyles = StyleSheet.create({
 
 const styles = StyleSheet.create({
   header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg, overflow: 'hidden', borderBottomWidth: 3, borderBottomColor: GOLD, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
-  heroHeader: { paddingHorizontal: Spacing.md, paddingBottom: 10, borderBottomLeftRadius: 22, borderBottomRightRadius: 22 },
+  heroHeader: { paddingHorizontal: Spacing.sm, paddingBottom: 8, borderBottomLeftRadius: 22, borderBottomRightRadius: 22 },
   heroWrap: { alignItems: 'center', width: '100%' },
-  heroBanner: { width: '80%', maxWidth: 265, aspectRatio: 1018 / 305 },
+  heroBanner: { width: '96%', maxWidth: 340, height: 96 },
   heroSub: { textAlign: 'center', marginTop: 2, fontSize: 12, opacity: 0.92 },
   backBtn: { padding: Spacing.xs, marginEnd: Spacing.sm },
   headerIcon: { width: 52, height: 52 },

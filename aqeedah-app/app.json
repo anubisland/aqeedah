@@ -2,7 +2,7 @@
   "expo": {
     "name": "دروس في العقيدة والتوحيد",
     "slug": "aqeedah",
-    "version": "1.7.4",
+    "version": "1.7.5",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "aqeedah",
@@ -22,7 +22,7 @@
       }
     },
     "android": {
-      "versionCode": 20,
+      "versionCode": 21,
       "supportsRtl": true,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
