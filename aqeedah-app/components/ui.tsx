@@ -9,6 +9,7 @@ import { Fonts, Spacing, BorderRadius, Shadows, rtlRow, rtlText } from '../const
 import IslamicPattern from './IslamicPattern';
 
 const GOLD = '#D4AF37';
+const HUB_URL = 'https://anubisland.github.io/sharia-sciences-hub/';
 // أيقونة التطبيق تظهر في ترويسة كل الشاشات بجانب العنوان، والشعار العريض يحل محل عنوان الرئيسية
 const APP_ICON = require('../assets/images/header-icon-256.png');
 const HERO_BANNER = require('../assets/images/header-banner.png');
@@ -23,6 +24,19 @@ export function ScreenHeader({ title, subtitle, back, color, icon = APP_ICON, he
     <View style={{ height: insets.top, backgroundColor: isDark ? '#000' : '#FFF' }} />
     <View style={[styles.header, hero && styles.heroHeader, { backgroundColor: color ?? colors.primary, paddingTop: hero ? 8 : Spacing.md }]}>
       <IslamicPattern id="header-pattern" color={GOLD} opacity={0.32} tile={64} />
+      {Platform.OS === 'web' && (
+        <TouchableOpacity
+          accessibilityLabel="العودة إلى بوابة العلوم الشرعية"
+          onPress={() => {
+            if (typeof window !== 'undefined') {
+              (window.top || window).location.href = HUB_URL;
+            }
+          }}
+          style={styles.hubBtn}
+        >
+          <Text style={styles.hubBtnText}>🏛️</Text>
+        </TouchableOpacity>
+      )}
       {hero ? (
         <View style={styles.heroWrap}>
           <Image
@@ -114,6 +128,21 @@ const styles = StyleSheet.create({
   headerIcon: { width: 52, height: 52 },
   headerIconGap: { width: Spacing.lg },
   headerTitle: { color: '#FFF', fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.xxl, lineHeight: 40, textAlign: rtlText },
+  hubBtn: {
+    position: 'absolute',
+    top: 12,
+    left: 14,
+    zIndex: 10,
+    width: 40,
+    height: 40,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: 'rgba(226, 194, 107, 0.6)',
+    backgroundColor: 'rgba(255, 255, 255, 0.14)',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  hubBtnText: { fontSize: 18 },
   // ذهبي فاتح مع توهج ذهبي حوله، أكبر خط في التطبيق
   heroTitle: {
     color: '#FFE08A',
