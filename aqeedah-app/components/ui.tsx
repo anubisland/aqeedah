@@ -9,10 +9,11 @@ import { Fonts, Spacing, BorderRadius, Shadows, rtlRow, rtlText } from '../const
 import IslamicPattern from './IslamicPattern';
 
 const GOLD = '#D4AF37';
-// أيقونة التطبيق تظهر في ترويسة كل الشاشات بجانب العنوان
+// أيقونة التطبيق تظهر في ترويسة كل الشاشات بجانب العنوان، والشعار العريض يحل محل عنوان الرئيسية
 const APP_ICON = require('../assets/images/header-icon-256.png');
+const HERO_BANNER = require('../assets/images/header-banner.png');
 
-/** hero: ترويسة الشاشة الرئيسية، اسم التطبيق فيها بأكبر خط وبلون ذهبي مضيء. */
+/** hero: ترويسة الشاشة الرئيسية، تعرض الشعار المصمّم بدلاً من العنوان النصي. */
 export function ScreenHeader({ title, subtitle, back, color, icon = APP_ICON, hero }: { title: string; subtitle?: string; back?: boolean; color?: string; icon?: ImageSourcePropType; hero?: boolean }) {
   const { colors, isDark } = useTheme();
   const insets = useSafeAreaInsets();
@@ -20,22 +21,35 @@ export function ScreenHeader({ title, subtitle, back, color, icon = APP_ICON, he
     <>
     {/* شريط حالة الجهاز يبقى بلون محايد، لا يمتد إليه لون الترويسة */}
     <View style={{ height: insets.top, backgroundColor: isDark ? '#000' : '#FFF' }} />
-    <View style={[styles.header, { backgroundColor: color ?? colors.primary, paddingTop: Spacing.md }]}>
+    <View style={[styles.header, hero && styles.heroHeader, { backgroundColor: color ?? colors.primary, paddingTop: Spacing.md }]}>
       <IslamicPattern id="header-pattern" color={GOLD} opacity={0.32} tile={64} />
-      <View style={{ flexDirection: rtlRow, alignItems: 'center' }}>
-        {back && (
-          <TouchableOpacity accessibilityLabel="رجوع" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.backBtn}>
-            <Ionicons name="arrow-forward" size={24} color="#FFF" />
-          </TouchableOpacity>
-        )}
-        {/* In RTL the first item in the row sits on the right, beside the title */}
-        {icon && <Image source={icon} style={hero ? styles.heroIcon : styles.headerIcon} resizeMode="contain" accessibilityIgnoresInvertColors />}
-        {icon && <View style={styles.headerIconGap} />}
-        <View style={{ flex: 1 }}>
-          <Text style={hero ? styles.heroTitle : styles.headerTitle}>{title}</Text>
-          {!!subtitle && <Text style={styles.headerSub}>{subtitle}</Text>}
+      {hero ? (
+        <View style={styles.heroWrap}>
+          <Image
+            source={HERO_BANNER}
+            style={styles.heroBanner}
+            resizeMode="contain"
+            accessibilityLabel={title}
+            accessibilityIgnoresInvertColors
+          />
+          {!!subtitle && <Text style={[styles.headerSub, styles.heroSub]}>{subtitle}</Text>}
         </View>
-      </View>
+      ) : (
+        <View style={{ flexDirection: rtlRow, alignItems: 'center' }}>
+          {back && (
+            <TouchableOpacity accessibilityLabel="رجوع" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} style={styles.backBtn}>
+              <Ionicons name="arrow-forward" size={24} color="#FFF" />
+            </TouchableOpacity>
+          )}
+          {/* In RTL the first item in the row sits on the right, beside the title */}
+          {icon && <Image source={icon} style={styles.headerIcon} resizeMode="contain" accessibilityIgnoresInvertColors />}
+          {icon && <View style={styles.headerIconGap} />}
+          <View style={{ flex: 1 }}>
+            <Text style={styles.headerTitle}>{title}</Text>
+            {!!subtitle && <Text style={styles.headerSub}>{subtitle}</Text>}
+          </View>
+        </View>
+      )}
     </View>
     </>
   );
@@ -92,9 +106,12 @@ export const textStyles = StyleSheet.create({
 
 const styles = StyleSheet.create({
   header: { paddingHorizontal: Spacing.lg, paddingBottom: Spacing.lg, overflow: 'hidden', borderBottomWidth: 3, borderBottomColor: GOLD, borderBottomLeftRadius: 28, borderBottomRightRadius: 28 },
+  heroHeader: { paddingHorizontal: Spacing.md, paddingBottom: Spacing.md },
+  heroWrap: { alignItems: 'center', width: '100%' },
+  heroBanner: { width: '100%', maxWidth: 380, aspectRatio: 1018 / 305 },
+  heroSub: { textAlign: 'center', marginTop: 4 },
   backBtn: { padding: Spacing.xs, marginEnd: Spacing.sm },
   headerIcon: { width: 52, height: 52 },
-  heroIcon: { width: 72, height: 72 },
   headerIconGap: { width: Spacing.lg },
   headerTitle: { color: '#FFF', fontFamily: Fonts.arabic.bold, fontSize: Fonts.sizes.xxl, lineHeight: 40, textAlign: rtlText },
   // ذهبي فاتح مع توهج ذهبي حوله، أكبر خط في التطبيق

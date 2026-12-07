@@ -1,6 +1,6 @@
 {
   "name": "aqeedah",
-  "version": "1.7.2",
+  "version": "1.7.3",
   "description": "دروس في العقيدة والتوحيد",
   "main": "index.js",
   "scripts": {
