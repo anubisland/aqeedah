@@ -56,6 +56,7 @@ interface AudioContextValue {
   playLevel: (levelId: string) => Promise<void>;
   resumeLastAudio: () => Promise<void>;
   togglePlayPause: () => Promise<void>;
+  pause: () => Promise<void>;
   next: () => Promise<void>;
   prev: () => Promise<void>;
   seekBy: (deltaMs: number) => Promise<void>;
@@ -246,6 +247,23 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
     },
     [persistLastAudio, unloadCurrent]
   );
+
+  const pause = useCallback(async () => {
+    const s = soundRef.current;
+    if (!s) {
+      setIsPlaying(false);
+      return;
+    }
+    try {
+      const status = await s.getStatusAsync();
+      if (status.isLoaded && status.isPlaying) {
+        await s.pauseAsync();
+      }
+      setIsPlaying(false);
+    } catch {
+      setIsPlaying(false);
+    }
+  }, []);
 
   const playLesson = useCallback(
     async (lessonId: string, queueIds?: string[], label?: string, startPositionMs = 0) => {
@@ -484,6 +502,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
         playLevel,
         resumeLastAudio,
         togglePlayPause,
+        pause,
         next,
         prev,
         seekBy,

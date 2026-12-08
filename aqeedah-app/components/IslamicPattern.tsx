@@ -1,7 +1,7 @@
 // زخرفة إسلامية متكررة: نجمة ثمانية (خاتم سليمان) من مربعين متداخلين،
 // تتصل رؤوسها بالنجوم المجاورة فتتشابك في شبكة واحدة. تُرسم بـ SVG فتبقى حادة بأي حجم.
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import Svg, { Defs, Pattern, Rect, Polygon, Line, Circle, G } from 'react-native-svg';
 
 interface Props {
@@ -56,27 +56,29 @@ export default function IslamicPattern({ color, opacity = 0.25, tile = 72, id }:
     [s, s],
   ];
   return (
-    <Svg width="100%" height="100%" style={StyleSheet.absoluteFill} pointerEvents="none">
-      <Defs>
-        <Pattern id={id} patternUnits="userSpaceOnUse" width={s} height={s}>
-          <G fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={0.9}>
-            {centers.map(([cx, cy], i) => (
-              <Khatam key={i} cx={cx} cy={cy} s={s} />
-            ))}
-            {/* الأشرطة المتشابكة: تصل رؤوس نجمة المركز بنجوم الأركان */}
-            <Line x1={0} y1={0} x2={s} y2={s} />
-            <Line x1={s} y1={0} x2={0} y2={s} />
-            <Line x1={h} y1={0} x2={h} y2={s} strokeOpacity={opacity * 0.55} />
-            <Line x1={0} y1={h} x2={s} y2={h} strokeOpacity={opacity * 0.55} />
-          </G>
-          <G fill={color} fillOpacity={opacity * 0.9}>
-            {centers.map(([cx, cy], i) => (
-              <Circle key={i} cx={cx} cy={cy} r={s * 0.02} />
-            ))}
-          </G>
-        </Pattern>
-      </Defs>
-      <Rect x={0} y={0} width="100%" height="100%" fill={`url(#${id})`} />
-    </Svg>
+    <View style={StyleSheet.absoluteFill} pointerEvents="none">
+      <Svg width="100%" height="100%" style={[StyleSheet.absoluteFill, { pointerEvents: 'none' } as any]} pointerEvents="none">
+        <Defs>
+          <Pattern id={id} patternUnits="userSpaceOnUse" width={s} height={s}>
+            <G fill="none" stroke={color} strokeOpacity={opacity} strokeWidth={0.9}>
+              {centers.map(([cx, cy], i) => (
+                <Khatam key={i} cx={cx} cy={cy} s={s} />
+              ))}
+              {/* الأشرطة المتشابكة: تصل رؤوس نجمة المركز بنجوم الأركان */}
+              <Line x1={0} y1={0} x2={s} y2={s} />
+              <Line x1={s} y1={0} x2={0} y2={s} />
+              <Line x1={h} y1={0} x2={h} y2={s} strokeOpacity={opacity * 0.55} />
+              <Line x1={0} y1={h} x2={s} y2={h} strokeOpacity={opacity * 0.55} />
+            </G>
+            <G fill={color} fillOpacity={opacity * 0.9}>
+              {centers.map(([cx, cy], i) => (
+                <Circle key={i} cx={cx} cy={cy} r={s * 0.02} />
+              ))}
+            </G>
+          </Pattern>
+        </Defs>
+        <Rect x={0} y={0} width="100%" height="100%" fill={`url(#${id})`} />
+      </Svg>
+    </View>
   );
 }

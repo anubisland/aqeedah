@@ -32,7 +32,7 @@ export default function PracticeScreen() {
   return (
     <Screen>
       <ScreenHeader title="اختبر نفسك" subtitle="أسئلة اختيارية للتحقق من الفهم" />
-      <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
+      <ScrollView contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 100 }}>
         <Card>
           <Row strong icon="shuffle" label="أسئلة عشوائية من كل الدروس" hint={`${RANDOM_COUNT} أسئلة`} color={colors.primary} onPress={() => openSet('random')} />
           <Row

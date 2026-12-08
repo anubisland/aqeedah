@@ -15,15 +15,12 @@ export default function QuizScreen() {
   const setId = decodeURIComponent(id ?? '');
   const { colors } = useTheme();
   const { mistakes, answerReview, recordQuiz } = useProgress();
-  const { isPlaying, togglePlayPause } = useAudio();
+  const { pause } = useAudio();
 
   // إيقاف الصوت تلقائياً عند الدخول إلى الاختبار حتى يركز المتعلم في الحل دون تشويش
   useEffect(() => {
-    if (isPlaying) {
-      togglePlayPause().catch(() => {});
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    pause().catch(() => {});
+  }, [pause]);
   // يُبنى مرة واحدة عند فتح الشاشة، حتى لا تتغيّر الأسئلة العشوائية أثناء الحل
   const [set] = useState(() => buildQuizSet(setId, mistakes));
   const [index, setIndex] = useState(0);
@@ -72,7 +69,7 @@ export default function QuizScreen() {
     return (
       <Screen>
         <ScreenHeader title="النتيجة" subtitle={set.title} back color={set.color} />
-        <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
+        <ScrollView contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 110 }}>
           <Card>
             <Text style={[textStyles.title, { color: colors.primary, fontSize: 30, textAlign: 'center' }]}>
               {right} من {qs.length}
@@ -82,6 +79,15 @@ export default function QuizScreen() {
             </Text>
           </Card>
           {lessonId && <PrimaryButton label="العودة إلى الدرس" onPress={() => router.replace(`/lesson/${lessonId}`)} />}
+          <PrimaryButton
+            label="إعادة الاختبار"
+            color={colors.gold}
+            onPress={() => {
+              setAnswers(qs.map(() => null));
+              setIndex(0);
+              setFinished(false);
+            }}
+          />
           <PrimaryButton label="اختبر نفسك" color={colors.textLight} onPress={() => router.replace('/practice')} />
           <PrimaryButton label="العودة إلى الرئيسية" color={colors.primary} onPress={() => router.replace('/')} />
         </ScrollView>
@@ -93,7 +99,7 @@ export default function QuizScreen() {
   return (
     <Screen>
       <ScreenHeader title={`السؤال ${index + 1} من ${qs.length}`} subtitle={set.title} back color={set.color} />
-      <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
+      <ScrollView contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 110 }}>
         <ProgressBar value={(index + (chosen !== null ? 1 : 0)) / qs.length} color={set.color} />
         <View style={{ height: Spacing.lg }} />
         <QuestionView key={qs[index].id} q={qs[index]} chosen={chosen} onChoose={(i) => setAnswers((a) => a.map((v, k) => (k === index ? i : v)))} />

@@ -10,12 +10,12 @@ import { FONT_SCALES, setFontScale, useFontScale } from '../../services/fontScal
 import { Screen, ScreenHeader, Card, PrimaryButton, textStyles } from '../../components/ui';
 import { BorderRadius, Spacing, rtlRow } from '../../constants/theme';
 
-const APP_VERSION = '1.7.5';
+const APP_VERSION = '1.8.0';
 
 export default function MoreScreen() {
   const { colors, isDark, toggleTheme } = useTheme();
   const { resetProgress } = useProgress();
-  const { offlineSupported, downloadedIds, downloadedBytes, downloading, downloadBatch, cancelDownload, clearDownloads } = useAudio();
+  const { autoAdvance, toggleAutoAdvance, offlineSupported, downloadedIds, downloadedBytes, downloading, downloadBatch, cancelDownload, clearDownloads } = useAudio();
   const scale = useFontScale();
   const allLessonIds = getAllReadyLessonsInOrder().map((l) => l.id);
   const downloadedMb = (downloadedBytes / 1e6).toFixed(1);
@@ -35,11 +35,20 @@ export default function MoreScreen() {
   return (
     <Screen>
       <ScreenHeader title="الإعدادات" />
-      <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
+      <ScrollView contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 100 }}>
         <Card>
           <View style={{ flexDirection: rtlRow, alignItems: 'center', justifyContent: 'space-between' }}>
             <Text style={[textStyles.title, { color: colors.text }]}>الوضع الليلي</Text>
             <Switch value={isDark} onValueChange={toggleTheme} />
+          </View>
+        </Card>
+        <Card>
+          <View style={{ flexDirection: rtlRow, alignItems: 'center', justifyContent: 'space-between' }}>
+            <View style={{ flex: 1, marginEnd: Spacing.sm }}>
+              <Text style={[textStyles.title, { color: colors.text }]}>الانتقال التلقائي للدرس التالي</Text>
+              <Text style={[textStyles.small, { color: colors.textLight }]}>إيقافها يتيح لك حلّ التمرين بهدوء بعد انتهاء الدرس</Text>
+            </View>
+            <Switch value={autoAdvance} onValueChange={toggleAutoAdvance} />
           </View>
         </Card>
         <Card>
@@ -96,7 +105,7 @@ export default function MoreScreen() {
         </Card>
         <PrimaryButton label="إعادة ضبط التقدّم" color={colors.error} onPress={confirmReset} />
         <Text style={[textStyles.small, { color: colors.textLight, textAlign: 'center', marginTop: Spacing.lg }]}>
-          دروس في العقيدة والتوحيد — الإصدار {APP_VERSION} — أنوبيسلاند
+          دروس في العقيدة والتوحيد — الإصدار {APP_VERSION} — Anubisland
         </Text>
       </ScrollView>
     </Screen>

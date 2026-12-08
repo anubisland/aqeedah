@@ -37,7 +37,7 @@ export default function LevelScreen() {
   return (
     <Screen>
       <ScreenHeader title={level.title} subtitle={level.goal} back color={level.color} />
-      <ScrollView contentContainerStyle={{ padding: Spacing.lg }}>
+      <ScrollView contentContainerStyle={{ padding: Spacing.lg, paddingBottom: 100 }}>
         <View style={[styles.levelActions, { flexDirection: rtlRow }]}>
           <TouchableOpacity
             onPress={() => playLevel(level.id)}
