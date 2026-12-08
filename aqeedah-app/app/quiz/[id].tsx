@@ -1,9 +1,10 @@
 // اختبار اختياري: لدرس أو وحدة أو مستوى أو أسئلة عشوائية أو للأخطاء. لا يقفل شيئاً.
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { ScrollView, View, Text } from 'react-native';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useTheme } from '../../context/ThemeContext';
 import { useProgress } from '../../context/ProgressContext';
+import { useAudio } from '../../context/AudioContext';
 import { buildQuizSet, lessonOfSet } from '../../services/quizSets';
 import { QuestionView, correctIndex } from '../../components/QuestionView';
 import { Screen, ScreenHeader, Card, PrimaryButton, ProgressBar, textStyles } from '../../components/ui';
@@ -13,7 +14,16 @@ export default function QuizScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const setId = decodeURIComponent(id ?? '');
   const { colors } = useTheme();
-  const { mistakes, answerReview } = useProgress();
+  const { mistakes, answerReview, recordQuiz } = useProgress();
+  const { isPlaying, togglePlayPause } = useAudio();
+
+  // إيقاف الصوت تلقائياً عند الدخول إلى الاختبار حتى يركز المتعلم في الحل دون تشويش
+  useEffect(() => {
+    if (isPlaying) {
+      togglePlayPause().catch(() => {});
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // يُبنى مرة واحدة عند فتح الشاشة، حتى لا تتغيّر الأسئلة العشوائية أثناء الحل
   const [set] = useState(() => buildQuizSet(setId, mistakes));
   const [index, setIndex] = useState(0);
@@ -37,8 +47,23 @@ export default function QuizScreen() {
   }
 
   const finish = () => {
-    qs.forEach((q, i) => answerReview(q.id, answers[i] === correctIndex(q)));
     setFinished(true);
+    try {
+      const lessonId = lessonOfSet(setId);
+      const rightIds: string[] = [];
+      const wrongIds: string[] = [];
+      qs.forEach((q, i) => {
+        if (answers[i] === correctIndex(q)) rightIds.push(q.id);
+        else wrongIds.push(q.id);
+      });
+      if (lessonId && qs.length > 0) {
+        recordQuiz(lessonId, rightIds.length / qs.length, wrongIds, rightIds);
+      } else {
+        qs.forEach((q, i) => answerReview(q.id, answers[i] === correctIndex(q)));
+      }
+    } catch {
+      // لا نمنع عرض النتيجة حتى لو تعذر الحفظ المحلي
+    }
   };
 
   if (finished) {
@@ -58,6 +83,7 @@ export default function QuizScreen() {
           </Card>
           {lessonId && <PrimaryButton label="العودة إلى الدرس" onPress={() => router.replace(`/lesson/${lessonId}`)} />}
           <PrimaryButton label="اختبر نفسك" color={colors.textLight} onPress={() => router.replace('/practice')} />
+          <PrimaryButton label="العودة إلى الرئيسية" color={colors.primary} onPress={() => router.replace('/')} />
         </ScrollView>
       </Screen>
     );

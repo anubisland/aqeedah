@@ -84,7 +84,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const [positionMs, setPositionMs] = useState(0);
   const [durationMs, setDurationMs] = useState(0);
   const [rate, setRate] = useState<number>(1);
-  const [autoAdvance, setAutoAdvance] = useState(true);
+  const [autoAdvance, setAutoAdvance] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [lastAudio, setLastAudio] = useState<LastAudioState | null>(null);
   const [downloadedIds, setDownloadedIds] = useState<Set<string>>(new Set());
@@ -95,7 +95,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
   const loadSeqRef = useRef(0);
   const queueRef = useRef<string[]>([]);
   const queueIndexRef = useRef<number>(-1);
-  const autoAdvanceRef = useRef(true);
+  const autoAdvanceRef = useRef(false);
   const rateRef = useRef(1);
   const lastSavedAtRef = useRef(0);
   const cancelDownloadRef = useRef(false);
