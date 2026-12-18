@@ -2,7 +2,7 @@
 
 تطبيق تعليمي متدرّج في العقيدة والتوحيد على منهج أهل السنة والجماعة. يعمل على الويب (PWA) وأندرويد، من إنتاج أنوبيسلاند.
 
-- **النسخة على الويب:** https://anubisland.github.io/aqeedah/
+- **النسخة على الويب:** https://aqeedah.elwazir.org/ (ونسخة احتياطية على https://anubisland.github.io/aqeedah/)
 - **ملف APK:** من صفحة الإصدارات (Releases)
 
 ## المستويات
@@ -37,9 +37,19 @@ PLAN.md                 خطة المشروع وهيكل البيانات
 
 ```bash
 cd aqeedah-app
-npm install --legacy-peer-deps
+npm ci --legacy-peer-deps
+npm run validate
 npx expo start --web
 ```
+
+## البناء
+
+```bash
+cd aqeedah-app
+BASE_PATH=/ npx expo export -p web   # للنطاق الخاص؛ دون BASE_PATH يُبنى للمسار /aqeedah
+```
+
+ملف APK الموقّع يُبنى تلقائياً عند الدفع إلى `main` عبر `.github/workflows/build-android.yml` ويُنشر في Releases إن تغيّر رقم الإصدار.
 
 ## المنهج العلمي
 

@@ -1,4 +1,4 @@
-const CACHE_NAME = 'aqeedah-v1.8.0';
+const CACHE_NAME = 'aqeedah-v1.8.1';
 
 const PRECACHE_ASSETS = [
   './',
@@ -15,9 +15,8 @@ const PRECACHE_ASSETS = [
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(PRECACHE_ASSETS).catch((err) => {
-        console.warn('Some assets could not be precached:', err);
-      });
+      // Let a failed precache fail the install, so the previous worker and its cache stay.
+      return cache.addAll(PRECACHE_ASSETS);
     }).then(() => self.skipWaiting())
   );
 });
@@ -53,7 +52,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request).catch(() => {
-        return caches.match('./index.html') || caches.match('./');
+        return caches.match('./index.html').then((res) => res || caches.match('./'));
       })
     );
     return;
