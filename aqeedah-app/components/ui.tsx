@@ -9,7 +9,7 @@ import { Fonts, Spacing, BorderRadius, Shadows, rtlRow, rtlText } from '../const
 import IslamicPattern from './IslamicPattern';
 
 const GOLD = '#D4AF37';
-const HUB_URL = 'https://anubisland.github.io/sharia-sciences-hub/';
+const HUB_URL = 'https://sharia.elwazir.org/';
 // أيقونة التطبيق تظهر في ترويسة كل الشاشات بجانب العنوان، والشعار العريض يحل محل عنوان الرئيسية
 const APP_ICON = require('../assets/images/header-icon-256.png');
 const HERO_BANNER = require('../assets/images/header-banner.png');
