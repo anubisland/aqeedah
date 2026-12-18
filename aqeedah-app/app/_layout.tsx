@@ -17,7 +17,9 @@ const BASE = '/aqeedah';
 
 /** GitHub Pages serves the app under /aqeedah; aqeedah.elwazir.org serves it at the root. */
 function webBase() {
-  return typeof window !== 'undefined' && window.location.pathname.startsWith(BASE) ? BASE : '';
+  if (typeof window === 'undefined') return '';
+  const p = window.location.pathname;
+  return p === BASE || p.startsWith(`${BASE}/`) ? BASE : '';
 }
 const PRIMARY = '#0E5E3A';
 
