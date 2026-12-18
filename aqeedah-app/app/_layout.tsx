@@ -14,6 +14,11 @@ import { AudioProvider } from '../context/AudioContext';
 import { MiniPlayer } from '../components/MiniPlayer';
 
 const BASE = '/aqeedah';
+
+/** GitHub Pages serves the app under /aqeedah; aqeedah.elwazir.org serves it at the root. */
+function webBase() {
+  return typeof window !== 'undefined' && window.location.pathname.startsWith(BASE) ? BASE : '';
+}
 const PRIMARY = '#0E5E3A';
 
 // Force RTL immediately at bundle evaluation time
@@ -42,9 +47,9 @@ function useServiceWorker() {
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined' || !('serviceWorker' in navigator)) return;
     window.addEventListener('load', () => {
-      const onPages = window.location.pathname.startsWith(BASE);
+      const base = webBase();
       navigator.serviceWorker
-        .register(onPages ? `${BASE}/sw.js` : '/sw.js', { scope: onPages ? `${BASE}/` : '/' })
+        .register(`${base}/sw.js`, { scope: `${base}/` })
         .then((reg) => reg.update())
         .catch((err) => console.warn('Aqeedah ServiceWorker registration failed:', err));
     });
@@ -102,9 +107,9 @@ export default function RootLayout() {
           <title>دروس في العقيدة والتوحيد</title>
           <meta name="description" content="دروس متدرجة في العقيدة والتوحيد على منهج أهل السنة والجماعة" />
           <meta name="theme-color" content="#FFFFFF" />
-          <link rel="manifest" href={`${BASE}/manifest.json`} />
-          <link rel="icon" type="image/png" href={`${BASE}/favicon.png`} />
-          <link rel="apple-touch-icon" href={`${BASE}/icons/icon-192.png`} />
+          <link rel="manifest" href={`${webBase()}/manifest.json`} />
+          <link rel="icon" type="image/png" href={`${webBase()}/favicon.png`} />
+          <link rel="apple-touch-icon" href={`${webBase()}/icons/icon-192.png`} />
           <meta name="apple-mobile-web-app-capable" content="yes" />
           <meta name="apple-mobile-web-app-status-bar-style" content="default" />
           <meta name="apple-mobile-web-app-title" content="العقيدة" />
