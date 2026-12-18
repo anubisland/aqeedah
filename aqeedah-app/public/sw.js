@@ -1,14 +1,14 @@
 const CACHE_NAME = 'aqeedah-v1.8.0';
 
 const PRECACHE_ASSETS = [
-  '/aqeedah/',
-  '/aqeedah/index.html',
-  '/aqeedah/manifest.json',
-  '/aqeedah/favicon.png',
-  '/aqeedah/icons/icon-192.png',
-  '/aqeedah/icons/icon-512.png',
-  '/aqeedah/icons/icon-maskable-192.png',
-  '/aqeedah/icons/icon-maskable-512.png'
+  './',
+  './index.html',
+  './manifest.json',
+  './favicon.png',
+  './icons/icon-192.png',
+  './icons/icon-512.png',
+  './icons/icon-maskable-192.png',
+  './icons/icon-maskable-512.png'
 ];
 
 // Install: Cache essential shell
@@ -53,7 +53,7 @@ self.addEventListener('fetch', (event) => {
   if (event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request).catch(() => {
-        return caches.match('/aqeedah/index.html') || caches.match('/aqeedah/');
+        return caches.match('./index.html') || caches.match('./');
       })
     );
     return;
