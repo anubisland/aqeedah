@@ -44,7 +44,7 @@ function useServiceWorker() {
     window.addEventListener('load', () => {
       const onPages = window.location.pathname.startsWith(BASE);
       navigator.serviceWorker
-        .register(onPages ? `${BASE}/sw.js` : './sw.js', { scope: onPages ? `${BASE}/` : './' })
+        .register(onPages ? `${BASE}/sw.js` : '/sw.js', { scope: onPages ? `${BASE}/` : '/' })
         .then((reg) => reg.update())
         .catch((err) => console.warn('Aqeedah ServiceWorker registration failed:', err));
     });

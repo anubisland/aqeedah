@@ -44,3 +44,7 @@ npx expo start --web
 ## المنهج العلمي
 
 نصوص المتون تُنقل حرفياً من المكتبة الشاملة. والشرح يُكتب ملخّصاً بأسلوب التطبيق مع الإحالة إلى الشروح المعتمدة، ولا يُنسخ نصاً. كل درس يبدأ «مسودة» ويظهر عليه تنبيه حتى يراجعه أهل العلم.
+
+## Hosting
+
+Also served at https://aqeedah.elwazir.org (root path). Deploy with `scripts/deploy_elwazir.sh`, which builds with `BASE_PATH=/` and rsyncs the export to the server. GitHub Pages builds keep the default `/aqeedah` base.
